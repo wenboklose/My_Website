@@ -11,6 +11,8 @@ website:
         text: About
       - href: research.qmd
         text: Research
+      - href: hobbies.qmd
+        text: Hobbies
       - href: blog.qmd
         text: Blog
       #- href: project.qmd
