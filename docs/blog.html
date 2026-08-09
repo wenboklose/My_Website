@@ -83,7 +83,7 @@ ul.task-list li input[type="checkbox"] {
 <script>
 
   window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-posts_2023 .list');
+    const listingTargetEl = window.document.querySelector('#listing-posts_2026 .list');
     if (!listingTargetEl) {
       // No listing discovered, do not attach.
       return; 
@@ -96,7 +96,7 @@ ul.task-list li input[type="checkbox"] {
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-posts_2023'] = new List('listing-posts_2023', options);
+    window['quarto-listings']['listing-posts_2026'] = new List('listing-posts_2026', options);
 
     if (window['quarto-listing-loaded']) {
       window['quarto-listing-loaded']();
@@ -125,6 +125,34 @@ ul.task-list li input[type="checkbox"] {
 
     window['quarto-listings'] = window['quarto-listings'] || {};
     window['quarto-listings']['listing-posts_2024'] = new List('listing-posts_2024', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+
+  window.addEventListener('hashchange',() => {
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  })
+  
+
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-posts_2023 .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-date','listing-title','listing-author','listing-image','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      
+      searchColumns: ["listing-date","listing-title","listing-author","listing-image","listing-description","listing-categories"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-posts_2023'] = new List('listing-posts_2023', options);
 
     if (window['quarto-listing-loaded']) {
       window['quarto-listing-loaded']();
@@ -387,11 +415,12 @@ window.Quarto = {
     <h2 id="toc-title">Year</h2>
    
   <ul>
-  <li><a href="#section" id="toc-section" class="nav-link active" data-scroll-target="#section">2024</a></li>
-  <li><a href="#section-1" id="toc-section-1" class="nav-link" data-scroll-target="#section-1">2023</a></li>
+  <li><a href="#section" id="toc-section" class="nav-link active" data-scroll-target="#section">2026</a></li>
+  <li><a href="#section-1" id="toc-section-1" class="nav-link" data-scroll-target="#section-1">2024</a></li>
+  <li><a href="#section-2" id="toc-section-2" class="nav-link" data-scroll-target="#section-2">2023</a></li>
   </ul>
 </nav>
-    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(6)</span></div><div class="category" data-category="Q0FJU08=">CAISO <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Q2FwYWNpdG9y">Capacitor <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RGF0YSUyMFNoYXJpbmc=">Data Sharing <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RFE=">DQ <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RWxlY3RyYW5peA==">Electranix <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RWxlY3Ryb21hZ25ldGlj">Electromagnetic <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RU1U">EMT <span class="quarto-category-count">(3)</span></div><div class="category" data-category="RVJDT1Q=">ERCOT <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RkVSQw==">FERC <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RnJlcXVlbmN5JTIwU2Nhbg==">Frequency Scan <span class="quarto-category-count">(1)</span></div><div class="category" data-category="R2VuZXJhdG9y">Generator <span class="quarto-category-count">(1)</span></div><div class="category" data-category="SUJS">IBR <span class="quarto-category-count">(1)</span></div><div class="category" data-category="SW1wZWRhbmNl">Impedance <span class="quarto-category-count">(1)</span></div><div class="category" data-category="SW52ZXJ0ZXI=">Inverter <span class="quarto-category-count">(5)</span></div><div class="category" data-category="TGV2ZWwlMjAy">Level 2 <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TU9E">MOD <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TW9kZWw=">Model <span class="quarto-category-count">(2)</span></div><div class="category" data-category="TW9kZWwlMjBMZXZlbA==">Model Level <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TW9kZWwlMjBWYWxpZGF0aW9u">Model Validation <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TU9TRkVU">MOSFET <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TkVSQw==">NERC <span class="quarto-category-count">(3)</span></div><div class="category" data-category="TkZQ">NFP <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UGhhc29y">Phasor <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UExM">PLL <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UG9zaXRpdmUlMjBTZXF1ZW5jZQ==">Positive Sequence <span class="quarto-category-count">(4)</span></div><div class="category" data-category="UG93ZXIlMjBHcmlk">Power Grid <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UG93ZXIlMjBTeXN0ZW0=">Power System <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UFNDQUQ=">PSCAD <span class="quarto-category-count">(2)</span></div><div class="category" data-category="UFNTJTJGRQ==">PSS/E <span class="quarto-category-count">(2)</span></div><div class="category" data-category="UmVsaWFiaWxpdHk=">Reliability <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Uk1T">RMS <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U2VyaWVzJTIwY29tcGVuc2F0aW9u">Series compensation <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U1NDSQ==">SSCI <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U1NP">SSO <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U1NS">SSR <span class="quarto-category-count">(1)</span></div><div class="category" data-category="V2VhayUyMGdyaWQ=">Weak grid <span class="quarto-category-count">(1)</span></div><div class="category" data-category="V0VDQw==">WECC <span class="quarto-category-count">(1)</span></div></div></div>
+    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(7)</span></div><div class="category" data-category="QXBhY2hl">Apache <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Q0FJU08=">CAISO <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Q2FwYWNpdG9y">Capacitor <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Q1VEQQ==">CUDA <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RGF0YSUyMFNoYXJpbmc=">Data Sharing <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RGVwbG95bWVudA==">Deployment <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RFE=">DQ <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RWxlY3RyYW5peA==">Electranix <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RWxlY3Ryb21hZ25ldGlj">Electromagnetic <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RU1U">EMT <span class="quarto-category-count">(3)</span></div><div class="category" data-category="RVJDT1Q=">ERCOT <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RkVSQw==">FERC <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RnJlcXVlbmN5JTIwU2Nhbg==">Frequency Scan <span class="quarto-category-count">(1)</span></div><div class="category" data-category="R2VuZXJhdG9y">Generator <span class="quarto-category-count">(1)</span></div><div class="category" data-category="R2l0SHVi">GitHub <span class="quarto-category-count">(1)</span></div><div class="category" data-category="SUJS">IBR <span class="quarto-category-count">(1)</span></div><div class="category" data-category="SW1wZWRhbmNl">Impedance <span class="quarto-category-count">(1)</span></div><div class="category" data-category="SW52ZXJ0ZXI=">Inverter <span class="quarto-category-count">(5)</span></div><div class="category" data-category="TGV2ZWwlMjAy">Level 2 <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TU9E">MOD <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TW9kZWw=">Model <span class="quarto-category-count">(2)</span></div><div class="category" data-category="TW9kZWwlMjBMZXZlbA==">Model Level <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TW9kZWwlMjBWYWxpZGF0aW9u">Model Validation <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TU9TRkVU">MOSFET <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TkVSQw==">NERC <span class="quarto-category-count">(3)</span></div><div class="category" data-category="TkZQ">NFP <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UGhhc29y">Phasor <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UExM">PLL <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UG9zaXRpdmUlMjBTZXF1ZW5jZQ==">Positive Sequence <span class="quarto-category-count">(4)</span></div><div class="category" data-category="UG93ZXIlMjBHcmlk">Power Grid <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UG93ZXIlMjBTeXN0ZW0=">Power System <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UFNDQUQ=">PSCAD <span class="quarto-category-count">(2)</span></div><div class="category" data-category="UFNTJTJGRQ==">PSS/E <span class="quarto-category-count">(2)</span></div><div class="category" data-category="UXVhcnRv">Quarto <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UmVsaWFiaWxpdHk=">Reliability <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Uk1T">RMS <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U2VyaWVzJTIwY29tcGVuc2F0aW9u">Series compensation <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U1NDSQ==">SSCI <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U1NP">SSO <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U1NS">SSR <span class="quarto-category-count">(1)</span></div><div class="category" data-category="V2VhayUyMGdyaWQ=">Weak grid <span class="quarto-category-count">(1)</span></div><div class="category" data-category="V0VDQw==">WECC <span class="quarto-category-count">(1)</span></div></div></div>
 <!-- main -->
 <main class="content column-page-left" id="quarto-document-content">
 
@@ -426,7 +455,53 @@ window.Quarto = {
 }
 ``` -->
 <section id="section" class="level2">
-<h2 class="anchored" data-anchor-id="section">2024</h2>
+<h2 class="anchored" data-anchor-id="section">2026</h2>
+<div id="listing-posts_2026" class="quarto-listing quarto-listing-container-default">
+<div class="list quarto-listing-default">
+<div class="quarto-post image-right" data-index="0" data-categories="RGVwbG95bWVudCUyQ0NVREElMkNRdWFydG8lMkNBcGFjaGUlMkNHaXRIdWI=" data-listing-date-sort="1786233600000" data-listing-file-modified-sort="1786250598061" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="668">
+<div class="thumbnail"><a href="./blog/2026/08/09/index.html" class="no-external">
+
+<img loading="lazy" src="./blog/2026/08/09/img/deployment-notes.svg" class="thumbnail-image">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./blog/2026/08/09/index.html" class="no-external">Deployment notes: Quarto, CUDA, Apache, and GitHub Pages</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('RGVwbG95bWVudA=='); return false;">Deployment</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Q1VEQQ=='); return false;">CUDA</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('UXVhcnRv'); return false;">Quarto</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('QXBhY2hl'); return false;">Apache</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('R2l0SHVi'); return false;">GitHub</div>
+
+</div>
+<div class="delink listing-description"><a href="./blog/2026/08/09/index.html" class="no-external">
+<p>Deployment notes for remote editing, Quarto rendering, CUDA compatibility, and Apache + GitHub Pages publishing.</p>
+</a></div>
+</div>
+<div class="metadata">
+<a href="./blog/2026/08/09/index.html" class="no-external">
+<div class="listing-date">
+2026-08-09
+</div>
+<div class="listing-author">
+Bo Wen
+</div>
+</a>
+</div>
+</div>
+</div>
+<div class="listing-no-matching d-none">No matching items</div>
+</div>
+</section>
+<section id="section-1" class="level2">
+<h2 class="anchored" data-anchor-id="section-1">2024</h2>
 <div id="listing-posts_2024" class="quarto-listing quarto-listing-container-default">
 <div class="list quarto-listing-default">
 <div class="quarto-post image-right" data-index="0" data-categories="U1NSJTJDU1NPJTJDSW52ZXJ0ZXIlMkNORVJDJTJDR2VuZXJhdG9yJTJDU1NDSSUyQ0NhcGFjaXRvciUyQ1NlcmllcyUyMGNvbXBlbnNhdGlvbiUyQ1dlYWslMjBncmlkJTJDUExMJTJDRU1UJTJDUFNDQUQlMkNSTVMlMkNQU1MlMkZF" data-listing-date-sort="1712707200000" data-listing-file-modified-sort="1786239373984" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="568">
@@ -579,8 +654,8 @@ Bo Wen
 <div class="listing-no-matching d-none">No matching items</div>
 </div>
 </section>
-<section id="section-1" class="level2">
-<h2 class="anchored" data-anchor-id="section-1">2023</h2>
+<section id="section-2" class="level2">
+<h2 class="anchored" data-anchor-id="section-2">2023</h2>
 <div id="listing-posts_2023" class="quarto-listing quarto-listing-container-default">
 <div class="list quarto-listing-default">
 <div class="quarto-post image-right" data-index="0" data-categories="RnJlcXVlbmN5JTIwU2NhbiUyQ05GUCUyQ0ltcGVkYW5jZSUyQ0RRJTJDUG9zaXRpdmUlMjBTZXF1ZW5jZSUyQ0ludmVydGVy" data-listing-date-sort="1698883200000" data-listing-file-modified-sort="1786239373381" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="402">
