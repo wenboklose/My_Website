@@ -25,14 +25,14 @@
     "href": "blog.html",
     "title": "Blog",
     "section": "",
-    "text": "Deployment\n\nCUDA\n\nQuarto\n\nApache\n\nGitHub\n\n\n\nDeployment notes for remote editing, Quarto rendering, CUDA compatibility, and Apache + GitHub Pages publishing.\n\n\n\n\n\n2026-08-09\n\n\nBo Wen\n\n\n\n\n\nNo matching items"
+    "text": "Git\n\nVS Code\n\nVersion Control\n\nTerminal\n\n\n\nA practical guide to using Git in Visual Studio Code and in the terminal, including everyday commands and their purpose.\n\n\n\n\n\n2026-08-09\n\n\nBo Wen\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDeployment\n\nCUDA\n\nQuarto\n\nApache\n\nGitHub\n\n\n\nDeployment notes for remote editing, Quarto rendering, CUDA compatibility, and Apache + GitHub Pages publishing.\n\n\n\n\n\n2026-08-08\n\n\nBo Wen\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "blog.html#section",
     "href": "blog.html#section",
     "title": "Blog",
     "section": "",
-    "text": "Deployment\n\nCUDA\n\nQuarto\n\nApache\n\nGitHub\n\n\n\nDeployment notes for remote editing, Quarto rendering, CUDA compatibility, and Apache + GitHub Pages publishing.\n\n\n\n\n\n2026-08-09\n\n\nBo Wen\n\n\n\n\n\nNo matching items"
+    "text": "Git\n\nVS Code\n\nVersion Control\n\nTerminal\n\n\n\nA practical guide to using Git in Visual Studio Code and in the terminal, including everyday commands and their purpose.\n\n\n\n\n\n2026-08-09\n\n\nBo Wen\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDeployment\n\nCUDA\n\nQuarto\n\nApache\n\nGitHub\n\n\n\nDeployment notes for remote editing, Quarto rendering, CUDA compatibility, and Apache + GitHub Pages publishing.\n\n\n\n\n\n2026-08-08\n\n\nBo Wen\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "blog.html#section-1",
@@ -126,39 +126,109 @@
     "text": "SSCI in Power System Impact Study\nSubsynchronous Test: Perform a frequency scan sweep to measure the subsynchronous impedance as seen from the inverter’s perspective over the range of 5 to 55 Hz. This is documented in ERCOT’s Dynamic Working Group Procedure Manual. Electranix’s SSCI Detailed Evaluation Using PSCAD is also a good material to read. Other methods can be found here."
   },
   {
-    "objectID": "blog/2023/09/30/index.html",
-    "href": "blog/2023/09/30/index.html",
-    "title": "North America Power Grid – Organization Structure, Regulated and Deregulated Electricity Markets, and RTOs and ISOs",
+    "objectID": "blog/2026/08/08/index.html",
+    "href": "blog/2026/08/08/index.html",
+    "title": "Deployment notes: Quarto, CUDA, Apache, and GitHub Pages",
     "section": "",
-    "text": "There are three synchronous grid interconnections in the U.S.A. if Alaska and Hawaii are not counted. The Western Interconnection (WI), the Eastern Interconnection (EI), and the Texas Interconnection (TI). The Quebec Interconnection is, of course, in Canada, covering territory where WI and EI do not cover. From the generation capacity point of view, the EI is the largest, 3rd largest globally, followed by the WI, 7th largest globally, and the TI, 13th largest globally as shown in Table 1. Interconnections are grouped from balancing authority areas, which are connected by metered high-voltage tie lines. There are over 60 Balancing Authorities in the U.S.A. and Canada. They are typically either utilities, power marketing administrations, or a group of utilities that have formed regional transmission organizations (RTOs) and independent system operators (ISOs).\n\n\n\n\nTable 1: Global Grids by Generation Capacity (https://en.wikipedia.org/wiki/Wide_area_synchronous_grid)\n\n\n\n\n\n\nName\nGeneration Capacity (GW)\nCovers\nRank\n\n\n\n\nNorthern Chinese State Grid\n1,700\nNorthern China\n#1\n\n\nContinental Europe\n859\n24 European countries\n#2\n\n\nEastern Interconnection\n610\nEastern US\n#3\n\n\nWestern Interconnection\n265\nWestern US\n#7\n\n\nTexas Interconnection\n140\nTexas\n#13\n\n\nQuebec Interconnection\n42\nQuebec\n#15"
+    "text": "This post records the final deployment workflow for the server and website, including: remote VS Code editing, Quarto rendering, CUDA compatibility, local Apache deployment, and GitHub Pages publishing."
   },
   {
-    "objectID": "blog/2023/09/30/index.html#the-north-america-electrical-grid-interconnections",
-    "href": "blog/2023/09/30/index.html#the-north-america-electrical-grid-interconnections",
-    "title": "North America Power Grid – Organization Structure, Regulated and Deregulated Electricity Markets, and RTOs and ISOs",
+    "objectID": "blog/2026/08/08/index.html#what-i-did",
+    "href": "blog/2026/08/08/index.html#what-i-did",
+    "title": "Deployment notes: Quarto, CUDA, Apache, and GitHub Pages",
+    "section": "What I did",
+    "text": "What I did\n\nset up a non-root dev user with SSH key authentication and hardened sshd\ninstalled Quarto CLI from the official site: https://quarto.org/docs/get-started/\ncreated a Python 3.12 virtual environment at ~/venv-gpu\nregistered venv-gpu as a Jupyter kernel\ninstalled CUDA 12.4 using the local Ubuntu 24.04 CUDA installer\ndownloaded CUDA 13.3 as well but did not use it for PyTorch\nrendered the Quarto site and deployed docs/ to Apache\nkept the source repo synced to GitHub for Pages"
+  },
+  {
+    "objectID": "blog/2026/08/08/index.html#remote-vs-code-server-workflow",
+    "href": "blog/2026/08/08/index.html#remote-vs-code-server-workflow",
+    "title": "Deployment notes: Quarto, CUDA, Apache, and GitHub Pages",
+    "section": "Remote VS Code → Server workflow",
+    "text": "Remote VS Code → Server workflow\n\nInstall VS Code on your workstation and the Remote - SSH extension.\nAdd a host entry to ~/.ssh/config:\n\nHost xxxxx\n  HostName &lt;SERVER_IP&gt;\n  User dev\n  IdentityFile ~/.ssh/id_ed25519\n  ServerAliveInterval 60\n  ServerAliveCountMax 3\n  IdentitiesOnly yes\n\nConnect from VS Code: Command Palette → Remote-SSH: Connect to Host… → xxxxx.\nOpen /home/dev/My_Website in the SSH remote window.\nInstall these extensions on the SSH host: Python, Jupyter, Quarto.\nSelect the remote interpreter: /home/dev/venv-gpu/bin/python.\nEdit .qmd files in VS Code while the work runs on the server."
+  },
+  {
+    "objectID": "blog/2026/08/08/index.html#exact-package-links-used",
+    "href": "blog/2026/08/08/index.html#exact-package-links-used",
+    "title": "Deployment notes: Quarto, CUDA, Apache, and GitHub Pages",
+    "section": "Exact package links used",
+    "text": "Exact package links used\n\nQuarto CLI: https://quarto.org/docs/get-started/\nNVIDIA CUDA local installer page: https://developer.nvidia.com/cuda-downloads?target_os=Linux&target_arch=x86_64&Distribution=Ubuntu&target_version=26.04&target_type=deb_local"
+  },
+  {
+    "objectID": "blog/2026/08/08/index.html#cuda-installation-and-compatibility",
+    "href": "blog/2026/08/08/index.html#cuda-installation-and-compatibility",
+    "title": "Deployment notes: Quarto, CUDA, Apache, and GitHub Pages",
+    "section": "CUDA installation and compatibility",
+    "text": "CUDA installation and compatibility\nI downloaded both the CUDA 13.3 and CUDA 12.4 local installers from the NVIDIA page. The 13.3 repo was attempted, but the working install was CUDA 12.4 using the Ubuntu 24.04 local installer.\nThe commands used were:\nwget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64/cuda-ubuntu2204.pin\nsudo mv cuda-ubuntu2204.pin /etc/apt/preferences.d/cuda-repository-pin-600\nwget https://developer.download.nvidia.com/compute/cuda/12.4.0/local_installers/cuda-repo-ubuntu2204-12-4-local_12.4.0-550.54.14-1_amd64.deb\nsudo dpkg -i cuda-repo-ubuntu2204-12-4-local_12.4.0-550.54.14-1_amd64.deb\nsudo cp /var/cuda-repo-ubuntu2204-12-4-local/cuda-*-keyring.gpg /usr/share/keyrings/\nsudo apt update\nsudo apt install -y cuda-toolkit-12-4\n\nWhy 12.4 succeeded on Ubuntu 26.04\nThe cuda-repo-ubuntu2404-12-4-local package is self-contained and creates its own local apt repository and keyring. That made it usable on Ubuntu 26.04 even though NVIDIA had not published a complete 26.04 CUDA repo. In contrast, the 26.04 CUDA repo was incomplete and therefore not reliable.\nPyTorch compatibility:\n\nInstalled torch 2.6.0+cu124, torchvision 0.21.0+cu124, torchaudio 2.6.0+cu124\nVerified torch.cuda.is_available() and GPU detection on the Quadro T1000 Max-Q\nConfirmed PyTorch cu124 works with CUDA 12.4\nNoted that CUDA 13.x is not yet supported by these GPU PyTorch wheels for the Python versions in use"
+  },
+  {
+    "objectID": "blog/2026/08/08/index.html#server-commands-used",
+    "href": "blog/2026/08/08/index.html#server-commands-used",
+    "title": "Deployment notes: Quarto, CUDA, Apache, and GitHub Pages",
+    "section": "Server commands used",
+    "text": "Server commands used\nsudo apt update && sudo apt upgrade -y\nsudo apt install -y build-essential curl wget git ufw software-properties-common apache2\nsudo adduser dev\nsudo usermod -aG sudo dev\nssh-keygen -t ed25519\nssh-copy-id dev@SERVER_IP\nsudo sed -i 's/#PermitRootLogin yes/PermitRootLogin no/' /etc/ssh/sshd_config\nsudo sed -i 's/#PasswordAuthentication yes/PasswordAuthentication no/' /etc/ssh/sshd_config\nsudo systemctl restart sshd\nQuarto install:\nsudo dpkg -i ~/quarto-1.10.18-linux-amd64.deb\nquarto --version\nPython, venv, Jupyter, and PyTorch:\npython3.12 -m venv ~/venv-gpu\nsource ~/venv-gpu/bin/activate\npip install -U pip setuptools wheel\npip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124\npip install jupyter ipykernel nbformat nbclient tabulate\npython -m ipykernel install --user --name venv-gpu --display-name \"Python (venv-gpu)\"\nR support for Quarto:\nsudo apt update\nsudo apt install -y r-base r-base-dev\nsudo apt install -y r-cran-knitr\nsudo apt install -y r-cran-rmarkdown"
+  },
+  {
+    "objectID": "blog/2026/08/08/index.html#deployment-to-apache-and-github-pages",
+    "href": "blog/2026/08/08/index.html#deployment-to-apache-and-github-pages",
+    "title": "Deployment notes: Quarto, CUDA, Apache, and GitHub Pages",
+    "section": "Deployment to Apache and GitHub Pages",
+    "text": "Deployment to Apache and GitHub Pages\nsudo mkdir -p /var/www/mywebsite/html\nsudo rsync -av --delete docs/ /var/www/mywebsite/html/\nsudo chown -R www-data:www-data /var/www/mywebsite/html/\nsudo a2dissite 000-default.conf example.com.conf\nsudo a2ensite mywebsite.conf\nsudo a2enmod headers rewrite\nsudo apache2ctl configtest\nsudo systemctl reload apache2\nIf you use GitHub Pages from docs/, this same folder is the deploy artifact for both local Apache and remote Pages."
+  },
+  {
+    "objectID": "blog/2026/08/08/index.html#quick-update-script",
+    "href": "blog/2026/08/08/index.html#quick-update-script",
+    "title": "Deployment notes: Quarto, CUDA, Apache, and GitHub Pages",
+    "section": "Quick update script",
+    "text": "Quick update script\nCreate ~/My_Website/update-site.sh with this content:\n#!/usr/bin/env bash\nset -e\ncd \"$(dirname \"$0\")\"\nsource ~/venv-gpu/bin/activate\nquarto render\nsudo rsync -av --delete docs/ /var/www/mywebsite/html/\nsudo chown -R www-data:www-data /var/www/mywebsite/html/\nsudo systemctl reload apache2\necho \"✅ Site updated and deployed to Apache from docs/\"\nMake it executable:\nchmod +x ~/My_Website/update-site.sh\nRun it after source changes."
+  },
+  {
+    "objectID": "blog/2026/08/08/index.html#lessons-learned",
+    "href": "blog/2026/08/08/index.html#lessons-learned",
+    "title": "Deployment notes: Quarto, CUDA, Apache, and GitHub Pages",
+    "section": "Lessons learned",
+    "text": "Lessons learned\n\nalways keep a second SSH session open before hardening sshd\nrsync needs the destination folder to exist (mkdir -p /var/www/mywebsite/html)\nonly enable one Apache vhost for the live site\nApache serves .html, not .qmd\nUbuntu 26.04 may need a self-contained CUDA installer repo when the upstream repo is incomplete\nuse a Python venv on Ubuntu 26.04 to avoid PEP 668 system Python restrictions\nQuarto can require external R packages like knitr and rmarkdown\nif a combined apt install command fails, install the packages separately and check package names carefully"
+  },
+  {
+    "objectID": "blog/2026/08/08/index.html#verification",
+    "href": "blog/2026/08/08/index.html#verification",
+    "title": "Deployment notes: Quarto, CUDA, Apache, and GitHub Pages",
+    "section": "Verification",
+    "text": "Verification\nnvidia-smi\nnvcc --version\nsource ~/venv-gpu/bin/activate\npython -c \"import torch; print(torch.__version__, torch.cuda.is_available(), torch.version.cuda)\"\nquarto --version\nsudo apache2ctl configtest\ncurl -I http://localhost\nThis note is now the canonical deployment log for the site and GPU environment."
+  },
+  {
+    "objectID": "blog/2023/11/02/index.html",
+    "href": "blog/2023/11/02/index.html",
+    "title": "NFP Plot, Frequency Scan Plot, and Impedance Bode Plot of an Inverter",
     "section": "",
-    "text": "There are three synchronous grid interconnections in the U.S.A. if Alaska and Hawaii are not counted. The Western Interconnection (WI), the Eastern Interconnection (EI), and the Texas Interconnection (TI). The Quebec Interconnection is, of course, in Canada, covering territory where WI and EI do not cover. From the generation capacity point of view, the EI is the largest, 3rd largest globally, followed by the WI, 7th largest globally, and the TI, 13th largest globally as shown in Table 1. Interconnections are grouped from balancing authority areas, which are connected by metered high-voltage tie lines. There are over 60 Balancing Authorities in the U.S.A. and Canada. They are typically either utilities, power marketing administrations, or a group of utilities that have formed regional transmission organizations (RTOs) and independent system operators (ISOs).\n\n\n\n\nTable 1: Global Grids by Generation Capacity (https://en.wikipedia.org/wiki/Wide_area_synchronous_grid)\n\n\n\n\n\n\nName\nGeneration Capacity (GW)\nCovers\nRank\n\n\n\n\nNorthern Chinese State Grid\n1,700\nNorthern China\n#1\n\n\nContinental Europe\n859\n24 European countries\n#2\n\n\nEastern Interconnection\n610\nEastern US\n#3\n\n\nWestern Interconnection\n265\nWestern US\n#7\n\n\nTexas Interconnection\n140\nTexas\n#13\n\n\nQuebec Interconnection\n42\nQuebec\n#15"
+    "text": "In their Dynamic Working Group Procedure Manual Section 3.1.6.3, ERCOT specifies the subsynchronous test: “Perform a frequency scan sweep to measure the subsynchronous impedance as seen looking into the inverter over the range 5 to 55 Hz in 1 Hz increments. This test is generally conducted by adding a small voltage perturbation of variable frequency superimposed on the fundamental (60 Hz) voltage, and measuring the complex impedance as seen looking into the inverter. The results should be provided both as a plot and as a table and should display Resistance and Reactance. plotted over 5 to 55 Hz. Values should be in per-unit on the inverter MVA base. This test should be conducted under the following conditions: Strong system (short circuit ratio = 10), unity power factor, Weak System Lagging (short circuit ratio = 1.5, 0.95 lagging power factor), and Weak System Leading (short circuit ratio = 1.5, 0.95 leading power factor).”\nAEMO, the Australian Energy Market Operator also adopts a similar approach. In their Voluntary Specification for Grid-forming Inverters, May 2023, it is expected that ‘the positive sequence impedance response of a grid-forming inverter should ideally have a phase angle between 90-degrees and +90-degrees (or equivalently have a positive real part, that is, resistance), across a wide range of sub-synchronous frequencies.’"
   },
   {
-    "objectID": "blog/2023/09/30/index.html#organization-structure-of-the-us-electrical-grid",
-    "href": "blog/2023/09/30/index.html#organization-structure-of-the-us-electrical-grid",
-    "title": "North America Power Grid – Organization Structure, Regulated and Deregulated Electricity Markets, and RTOs and ISOs",
-    "section": "Organization Structure of the US Electrical Grid",
-    "text": "Organization Structure of the US Electrical Grid\nThere are currently six regional entities (RE) in the North American transmission system enforcing reliability standards. The Western Electricity Coordinating Council (WECC), the Midcontinent Independent System Operator (MISO), the Electric Reliability Council of Texas (ERCOT), the Northeast Power Coordinating Council (NPCC), the ReliabilityFirst Corporation (RF), and the SERC Reliability Corporation (SERC). The six REs are under the authority of the North American Electric Reliability Corporation (NERC), which is a non-profit international regulatory authority that assures the reliability of the bulk power system in North America. NERC is certified by the Federal Energy Regulatory Commission (FERC). In the U.S.A., The FERC is an independent agency within the Department of Energy (DOE) that regulates the interstate transmission of electricity, natural gas, and oil. FERC also reviews proposals to build liquefied natural gas (LNG) terminals and interstate natural gas pipelines and licensing hydropower projects. Figure 1 shows the organizational structure of the North American electrical grid.\n\n\n\n\n\n\ngraph TD;\n    FERC--&gt;NERC;\n    NERC--&gt;WECC;\n    NERC--&gt;MISO;\n    NERC--&gt;TexasRE;\n    NERC--&gt;NPCC;\n    NERC--&gt;RF;\n    NERC--&gt;SERC;\n\n\n\n\nFigure 1: U.S. Power Grid Organization Structure"
+    "objectID": "blog/2023/11/02/index.html#ercot-and-aemo-use-the-positive-sequence-frequency-scan",
+    "href": "blog/2023/11/02/index.html#ercot-and-aemo-use-the-positive-sequence-frequency-scan",
+    "title": "NFP Plot, Frequency Scan Plot, and Impedance Bode Plot of an Inverter",
+    "section": "",
+    "text": "In their Dynamic Working Group Procedure Manual Section 3.1.6.3, ERCOT specifies the subsynchronous test: “Perform a frequency scan sweep to measure the subsynchronous impedance as seen looking into the inverter over the range 5 to 55 Hz in 1 Hz increments. This test is generally conducted by adding a small voltage perturbation of variable frequency superimposed on the fundamental (60 Hz) voltage, and measuring the complex impedance as seen looking into the inverter. The results should be provided both as a plot and as a table and should display Resistance and Reactance. plotted over 5 to 55 Hz. Values should be in per-unit on the inverter MVA base. This test should be conducted under the following conditions: Strong system (short circuit ratio = 10), unity power factor, Weak System Lagging (short circuit ratio = 1.5, 0.95 lagging power factor), and Weak System Leading (short circuit ratio = 1.5, 0.95 leading power factor).”\nAEMO, the Australian Energy Market Operator also adopts a similar approach. In their Voluntary Specification for Grid-forming Inverters, May 2023, it is expected that ‘the positive sequence impedance response of a grid-forming inverter should ideally have a phase angle between 90-degrees and +90-degrees (or equivalently have a positive real part, that is, resistance), across a wide range of sub-synchronous frequencies.’"
   },
   {
-    "objectID": "blog/2023/09/30/index.html#regulated-and-deregulated-electricity-markets",
-    "href": "blog/2023/09/30/index.html#regulated-and-deregulated-electricity-markets",
-    "title": "North America Power Grid – Organization Structure, Regulated and Deregulated Electricity Markets, and RTOs and ISOs",
-    "section": "Regulated and Deregulated Electricity Markets",
-    "text": "Regulated and Deregulated Electricity Markets\nIn the US, there are two types of electricity markets, regulated and deregulated. In a regulated electricity market in the US, state public utility commissions (PUCs) set the electricity rates and oversee utility rates and services. In a regulated electricity market, utilities own and operate all aspects of the electric system, including power generation, transmission and distribution systems, and customer meters. In deregulated markets, the price of electricity is determined by the market. Figure 2 shows the regulated and deregulated electricity markets in the US.\n\n\n\n\n\n\ngraph TD;\n    Regulated--&gt;|Government|Price;\n    Deregulated--&gt;|Market|Price;\n\n\n\n\nFigure 2: Regulated and Deregulated Electricity Markets in the US\n\n\n\n\n\nThere are 17 States and the District of Columbia that have deregulated electricity markets."
+    "objectID": "blog/2023/11/02/index.html#gb-national-grids-nfp-plot",
+    "href": "blog/2023/11/02/index.html#gb-national-grids-nfp-plot",
+    "title": "NFP Plot, Frequency Scan Plot, and Impedance Bode Plot of an Inverter",
+    "section": "GB National Grid’s NFP Plot",
+    "text": "GB National Grid’s NFP Plot\nGreat Britain (GB) National Grid ESO has a minimum specification required for provision of GB grid forming capability GBGF Minimum Specification (GBGF Specification Package has more detailed information) which requires developers to submit a Network Frequency Perturbation (NFP) Plot combined with a Nichols Chart. This approach is reported in the paper titled “Instantaneous penetration level limits of non-synchronous devices in the British power system” in 2016.\nThe National Grid ESO also gives a GBGF Best Practice Guide, April 2023 in which a comprehensive list of analysis tools for compliance testing is introduced. Along with the NFP-based analysis, the impedance-based analysis and the eigenvalue analysis are also included for the small-signal stability analysis."
   },
   {
-    "objectID": "blog/2023/09/30/index.html#isos-and-rtos",
-    "href": "blog/2023/09/30/index.html#isos-and-rtos",
-    "title": "North America Power Grid – Organization Structure, Regulated and Deregulated Electricity Markets, and RTOs and ISOs",
-    "section": "ISOs and RTOs",
-    "text": "ISOs and RTOs\nISOs and RTOs are independent, non-profit organizations that ensure the reliability of the grid and operate wholesale electricity markets. ISOs and RTOs are regulated by the Federal Energy Regulatory Commission (FERC). ISOs were set according to FERC Order No. 888 and No. 889. Order No. 2000 was issued to encourage the formation of RTOs. ISOs and RTOs are similar in that they both operate wholesale electricity markets and ensure the reliability of the grid. The main difference between ISOs and RTOs is that RTOs are responsible for the operation of the transmission system, while ISOs are not. Figure 3 shows the ISOs and RTOs in the U.S.A. You can find more information about ISOs and RTOs on this page.\n\n\n\n\n\n\nFigure 3: RTOs and ISOs Map cited from FERC Website"
+    "objectID": "blog/2023/11/02/index.html#dq-impedance-based-analysis",
+    "href": "blog/2023/11/02/index.html#dq-impedance-based-analysis",
+    "title": "NFP Plot, Frequency Scan Plot, and Impedance Bode Plot of an Inverter",
+    "section": "DQ Impedance-Based Analysis",
+    "text": "DQ Impedance-Based Analysis\nIn the field of impedance-based AC power system small-signal analysis, Purdue University’s Dr. M. Belkhayat and Virginia Tech have been ahead of everyone else for so long. Impedance modeling, measurement instrument and software suite US9471731B2, Electrical power system stability optimization system) were developed. However, most of their research served aircraft and ship applications before 2012. More recent work has topics on grid-tied inverter and data center power system applications."
+  },
+  {
+    "objectID": "research.html",
+    "href": "research.html",
+    "title": "Research",
+    "section": "",
+    "text": "My Featured Publications\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAC Stability Analysis and dq Frame Impedance Specifications in Power-Electronics-Based Distributed Power Systems\n\n\nThis paper shows that for a three-phase power-electronics-based distributed power system, impedance matrices of subsystems can be designed as diagonal dominant. Therefore, the ac system can then be treated as two decoupled dc systems. As a result, load system impedance specification criteria developed for dc systems can be readily applied to ensure stability in ac systems. \n\n\n\n\n\n2017-07-18\n\n\nBo Wen\n\n\n\n\n\n\n\n\n\n\n\n\nAnalysis of D-Q Small-Signal Impedance of Grid-Tied Inverters\n\n\nThis paper unveils an interesting and important feature of three-phase grid-tied inverters - namely, that its q-q channel impedance behaves as a negative incremental resistor. An example shows that under weak grid conditions, a change of the PLL bandwidth could lead the inverter system to unstable conditions as a result of this behavior. \n\n\n\n\n\n2015-01-30\n\n\nBo Wen\n\n\n\n\n\n\n\n\n\n\n\n\nImpedance-Based Analysis of Grid-Synchronization Stability for Three-Phase Paralleled Converters\n\n\nThis paper shows the synchronization instability between inverter-based resouces due to the impedance interaction (or “controller interaction” used by other publications) caused by phase-locked loop regulator designs. This paper is a TPEL prize paper.\n\n\n\n\n\n2015-04-03\n\n\nBo Wen\n\n\n\n\n\n\n\n\n\n\n\n\nSmall-Signal Stability Analysis of Three-Phase AC Systems in the Presence of Constant Power Loads Based on Measured d-q Frame Impedances\n\n\nThis paper investigates the small-signal stability of a balanced three-phase ac system using measured d-q frame impedances. The experimental results obtained validated the use of ac impedances as a valuable dynamic analysis tool for ac system integration, in perfect dualism with the dc case. \n\n\n\n\n\n2014-12-04\n\n\nBo Wen\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "blog/2023/10/20/index.html",
@@ -196,109 +266,109 @@
     "text": "EMTP/PSCAD modeling guideline\nERCOT Dynamics Working Group Procedure Manual gives a detailed guide on what and how the inverter PSCAD model should be build, tested and validated.\nElectranix also publish PSCAD Requirements which are well accepted by NERC in the North America region."
   },
   {
-    "objectID": "research.html",
-    "href": "research.html",
-    "title": "Research",
+    "objectID": "blog/2023/09/30/index.html",
+    "href": "blog/2023/09/30/index.html",
+    "title": "North America Power Grid – Organization Structure, Regulated and Deregulated Electricity Markets, and RTOs and ISOs",
     "section": "",
-    "text": "My Featured Publications\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAC Stability Analysis and dq Frame Impedance Specifications in Power-Electronics-Based Distributed Power Systems\n\n\nThis paper shows that for a three-phase power-electronics-based distributed power system, impedance matrices of subsystems can be designed as diagonal dominant. Therefore, the ac system can then be treated as two decoupled dc systems. As a result, load system impedance specification criteria developed for dc systems can be readily applied to ensure stability in ac systems. \n\n\n\n\n\n2017-07-18\n\n\nBo Wen\n\n\n\n\n\n\n\n\n\n\n\n\nAnalysis of D-Q Small-Signal Impedance of Grid-Tied Inverters\n\n\nThis paper unveils an interesting and important feature of three-phase grid-tied inverters - namely, that its q-q channel impedance behaves as a negative incremental resistor. An example shows that under weak grid conditions, a change of the PLL bandwidth could lead the inverter system to unstable conditions as a result of this behavior. \n\n\n\n\n\n2015-01-30\n\n\nBo Wen\n\n\n\n\n\n\n\n\n\n\n\n\nImpedance-Based Analysis of Grid-Synchronization Stability for Three-Phase Paralleled Converters\n\n\nThis paper shows the synchronization instability between inverter-based resouces due to the impedance interaction (or “controller interaction” used by other publications) caused by phase-locked loop regulator designs. This paper is a TPEL prize paper.\n\n\n\n\n\n2015-04-03\n\n\nBo Wen\n\n\n\n\n\n\n\n\n\n\n\n\nSmall-Signal Stability Analysis of Three-Phase AC Systems in the Presence of Constant Power Loads Based on Measured d-q Frame Impedances\n\n\nThis paper investigates the small-signal stability of a balanced three-phase ac system using measured d-q frame impedances. The experimental results obtained validated the use of ac impedances as a valuable dynamic analysis tool for ac system integration, in perfect dualism with the dc case. \n\n\n\n\n\n2014-12-04\n\n\nBo Wen\n\n\n\n\n\nNo matching items"
+    "text": "There are three synchronous grid interconnections in the U.S.A. if Alaska and Hawaii are not counted. The Western Interconnection (WI), the Eastern Interconnection (EI), and the Texas Interconnection (TI). The Quebec Interconnection is, of course, in Canada, covering territory where WI and EI do not cover. From the generation capacity point of view, the EI is the largest, 3rd largest globally, followed by the WI, 7th largest globally, and the TI, 13th largest globally as shown in Table 1. Interconnections are grouped from balancing authority areas, which are connected by metered high-voltage tie lines. There are over 60 Balancing Authorities in the U.S.A. and Canada. They are typically either utilities, power marketing administrations, or a group of utilities that have formed regional transmission organizations (RTOs) and independent system operators (ISOs).\n\n\n\n\nTable 1: Global Grids by Generation Capacity (https://en.wikipedia.org/wiki/Wide_area_synchronous_grid)\n\n\n\n\n\n\nName\nGeneration Capacity (GW)\nCovers\nRank\n\n\n\n\nNorthern Chinese State Grid\n1,700\nNorthern China\n#1\n\n\nContinental Europe\n859\n24 European countries\n#2\n\n\nEastern Interconnection\n610\nEastern US\n#3\n\n\nWestern Interconnection\n265\nWestern US\n#7\n\n\nTexas Interconnection\n140\nTexas\n#13\n\n\nQuebec Interconnection\n42\nQuebec\n#15"
   },
   {
-    "objectID": "blog/2023/11/02/index.html",
-    "href": "blog/2023/11/02/index.html",
-    "title": "NFP Plot, Frequency Scan Plot, and Impedance Bode Plot of an Inverter",
+    "objectID": "blog/2023/09/30/index.html#the-north-america-electrical-grid-interconnections",
+    "href": "blog/2023/09/30/index.html#the-north-america-electrical-grid-interconnections",
+    "title": "North America Power Grid – Organization Structure, Regulated and Deregulated Electricity Markets, and RTOs and ISOs",
     "section": "",
-    "text": "In their Dynamic Working Group Procedure Manual Section 3.1.6.3, ERCOT specifies the subsynchronous test: “Perform a frequency scan sweep to measure the subsynchronous impedance as seen looking into the inverter over the range 5 to 55 Hz in 1 Hz increments. This test is generally conducted by adding a small voltage perturbation of variable frequency superimposed on the fundamental (60 Hz) voltage, and measuring the complex impedance as seen looking into the inverter. The results should be provided both as a plot and as a table and should display Resistance and Reactance. plotted over 5 to 55 Hz. Values should be in per-unit on the inverter MVA base. This test should be conducted under the following conditions: Strong system (short circuit ratio = 10), unity power factor, Weak System Lagging (short circuit ratio = 1.5, 0.95 lagging power factor), and Weak System Leading (short circuit ratio = 1.5, 0.95 leading power factor).”\nAEMO, the Australian Energy Market Operator also adopts a similar approach. In their Voluntary Specification for Grid-forming Inverters, May 2023, it is expected that ‘the positive sequence impedance response of a grid-forming inverter should ideally have a phase angle between 90-degrees and +90-degrees (or equivalently have a positive real part, that is, resistance), across a wide range of sub-synchronous frequencies.’"
+    "text": "There are three synchronous grid interconnections in the U.S.A. if Alaska and Hawaii are not counted. The Western Interconnection (WI), the Eastern Interconnection (EI), and the Texas Interconnection (TI). The Quebec Interconnection is, of course, in Canada, covering territory where WI and EI do not cover. From the generation capacity point of view, the EI is the largest, 3rd largest globally, followed by the WI, 7th largest globally, and the TI, 13th largest globally as shown in Table 1. Interconnections are grouped from balancing authority areas, which are connected by metered high-voltage tie lines. There are over 60 Balancing Authorities in the U.S.A. and Canada. They are typically either utilities, power marketing administrations, or a group of utilities that have formed regional transmission organizations (RTOs) and independent system operators (ISOs).\n\n\n\n\nTable 1: Global Grids by Generation Capacity (https://en.wikipedia.org/wiki/Wide_area_synchronous_grid)\n\n\n\n\n\n\nName\nGeneration Capacity (GW)\nCovers\nRank\n\n\n\n\nNorthern Chinese State Grid\n1,700\nNorthern China\n#1\n\n\nContinental Europe\n859\n24 European countries\n#2\n\n\nEastern Interconnection\n610\nEastern US\n#3\n\n\nWestern Interconnection\n265\nWestern US\n#7\n\n\nTexas Interconnection\n140\nTexas\n#13\n\n\nQuebec Interconnection\n42\nQuebec\n#15"
   },
   {
-    "objectID": "blog/2023/11/02/index.html#ercot-and-aemo-use-the-positive-sequence-frequency-scan",
-    "href": "blog/2023/11/02/index.html#ercot-and-aemo-use-the-positive-sequence-frequency-scan",
-    "title": "NFP Plot, Frequency Scan Plot, and Impedance Bode Plot of an Inverter",
-    "section": "",
-    "text": "In their Dynamic Working Group Procedure Manual Section 3.1.6.3, ERCOT specifies the subsynchronous test: “Perform a frequency scan sweep to measure the subsynchronous impedance as seen looking into the inverter over the range 5 to 55 Hz in 1 Hz increments. This test is generally conducted by adding a small voltage perturbation of variable frequency superimposed on the fundamental (60 Hz) voltage, and measuring the complex impedance as seen looking into the inverter. The results should be provided both as a plot and as a table and should display Resistance and Reactance. plotted over 5 to 55 Hz. Values should be in per-unit on the inverter MVA base. This test should be conducted under the following conditions: Strong system (short circuit ratio = 10), unity power factor, Weak System Lagging (short circuit ratio = 1.5, 0.95 lagging power factor), and Weak System Leading (short circuit ratio = 1.5, 0.95 leading power factor).”\nAEMO, the Australian Energy Market Operator also adopts a similar approach. In their Voluntary Specification for Grid-forming Inverters, May 2023, it is expected that ‘the positive sequence impedance response of a grid-forming inverter should ideally have a phase angle between 90-degrees and +90-degrees (or equivalently have a positive real part, that is, resistance), across a wide range of sub-synchronous frequencies.’"
+    "objectID": "blog/2023/09/30/index.html#organization-structure-of-the-us-electrical-grid",
+    "href": "blog/2023/09/30/index.html#organization-structure-of-the-us-electrical-grid",
+    "title": "North America Power Grid – Organization Structure, Regulated and Deregulated Electricity Markets, and RTOs and ISOs",
+    "section": "Organization Structure of the US Electrical Grid",
+    "text": "Organization Structure of the US Electrical Grid\nThere are currently six regional entities (RE) in the North American transmission system enforcing reliability standards. The Western Electricity Coordinating Council (WECC), the Midcontinent Independent System Operator (MISO), the Electric Reliability Council of Texas (ERCOT), the Northeast Power Coordinating Council (NPCC), the ReliabilityFirst Corporation (RF), and the SERC Reliability Corporation (SERC). The six REs are under the authority of the North American Electric Reliability Corporation (NERC), which is a non-profit international regulatory authority that assures the reliability of the bulk power system in North America. NERC is certified by the Federal Energy Regulatory Commission (FERC). In the U.S.A., The FERC is an independent agency within the Department of Energy (DOE) that regulates the interstate transmission of electricity, natural gas, and oil. FERC also reviews proposals to build liquefied natural gas (LNG) terminals and interstate natural gas pipelines and licensing hydropower projects. Figure 1 shows the organizational structure of the North American electrical grid.\n\n\n\n\n\n\ngraph TD;\n    FERC--&gt;NERC;\n    NERC--&gt;WECC;\n    NERC--&gt;MISO;\n    NERC--&gt;TexasRE;\n    NERC--&gt;NPCC;\n    NERC--&gt;RF;\n    NERC--&gt;SERC;\n\n\n\n\nFigure 1: U.S. Power Grid Organization Structure"
   },
   {
-    "objectID": "blog/2023/11/02/index.html#gb-national-grids-nfp-plot",
-    "href": "blog/2023/11/02/index.html#gb-national-grids-nfp-plot",
-    "title": "NFP Plot, Frequency Scan Plot, and Impedance Bode Plot of an Inverter",
-    "section": "GB National Grid’s NFP Plot",
-    "text": "GB National Grid’s NFP Plot\nGreat Britain (GB) National Grid ESO has a minimum specification required for provision of GB grid forming capability GBGF Minimum Specification (GBGF Specification Package has more detailed information) which requires developers to submit a Network Frequency Perturbation (NFP) Plot combined with a Nichols Chart. This approach is reported in the paper titled “Instantaneous penetration level limits of non-synchronous devices in the British power system” in 2016.\nThe National Grid ESO also gives a GBGF Best Practice Guide, April 2023 in which a comprehensive list of analysis tools for compliance testing is introduced. Along with the NFP-based analysis, the impedance-based analysis and the eigenvalue analysis are also included for the small-signal stability analysis."
+    "objectID": "blog/2023/09/30/index.html#regulated-and-deregulated-electricity-markets",
+    "href": "blog/2023/09/30/index.html#regulated-and-deregulated-electricity-markets",
+    "title": "North America Power Grid – Organization Structure, Regulated and Deregulated Electricity Markets, and RTOs and ISOs",
+    "section": "Regulated and Deregulated Electricity Markets",
+    "text": "Regulated and Deregulated Electricity Markets\nIn the US, there are two types of electricity markets, regulated and deregulated. In a regulated electricity market in the US, state public utility commissions (PUCs) set the electricity rates and oversee utility rates and services. In a regulated electricity market, utilities own and operate all aspects of the electric system, including power generation, transmission and distribution systems, and customer meters. In deregulated markets, the price of electricity is determined by the market. Figure 2 shows the regulated and deregulated electricity markets in the US.\n\n\n\n\n\n\ngraph TD;\n    Regulated--&gt;|Government|Price;\n    Deregulated--&gt;|Market|Price;\n\n\n\n\nFigure 2: Regulated and Deregulated Electricity Markets in the US\n\n\n\n\n\nThere are 17 States and the District of Columbia that have deregulated electricity markets."
   },
   {
-    "objectID": "blog/2023/11/02/index.html#dq-impedance-based-analysis",
-    "href": "blog/2023/11/02/index.html#dq-impedance-based-analysis",
-    "title": "NFP Plot, Frequency Scan Plot, and Impedance Bode Plot of an Inverter",
-    "section": "DQ Impedance-Based Analysis",
-    "text": "DQ Impedance-Based Analysis\nIn the field of impedance-based AC power system small-signal analysis, Purdue University’s Dr. M. Belkhayat and Virginia Tech have been ahead of everyone else for so long. Impedance modeling, measurement instrument and software suite US9471731B2, Electrical power system stability optimization system) were developed. However, most of their research served aircraft and ship applications before 2012. More recent work has topics on grid-tied inverter and data center power system applications."
+    "objectID": "blog/2023/09/30/index.html#isos-and-rtos",
+    "href": "blog/2023/09/30/index.html#isos-and-rtos",
+    "title": "North America Power Grid – Organization Structure, Regulated and Deregulated Electricity Markets, and RTOs and ISOs",
+    "section": "ISOs and RTOs",
+    "text": "ISOs and RTOs\nISOs and RTOs are independent, non-profit organizations that ensure the reliability of the grid and operate wholesale electricity markets. ISOs and RTOs are regulated by the Federal Energy Regulatory Commission (FERC). ISOs were set according to FERC Order No. 888 and No. 889. Order No. 2000 was issued to encourage the formation of RTOs. ISOs and RTOs are similar in that they both operate wholesale electricity markets and ensure the reliability of the grid. The main difference between ISOs and RTOs is that RTOs are responsible for the operation of the transmission system, while ISOs are not. Figure 3 shows the ISOs and RTOs in the U.S.A. You can find more information about ISOs and RTOs on this page.\n\n\n\n\n\n\nFigure 3: RTOs and ISOs Map cited from FERC Website"
   },
   {
     "objectID": "blog/2026/08/09/index.html",
     "href": "blog/2026/08/09/index.html",
-    "title": "Deployment notes: Quarto, CUDA, Apache, and GitHub Pages",
+    "title": "Git in VS Code and the Terminal: A Practical Guide",
     "section": "",
-    "text": "This post records the final deployment workflow for the server and website, including: remote VS Code editing, Quarto rendering, CUDA compatibility, local Apache deployment, and GitHub Pages publishing."
+    "text": "Git is one of the most important tools for modern software development. It helps you keep track of changes, collaborate with others, and safely manage different versions of a project. In practice, developers often use Git in two ways: through the Visual Studio Code interface or directly in the terminal. Both approaches are useful, and understanding the connection between them makes daily work much easier."
   },
   {
-    "objectID": "blog/2026/08/09/index.html#what-i-did",
-    "href": "blog/2026/08/09/index.html#what-i-did",
-    "title": "Deployment notes: Quarto, CUDA, Apache, and GitHub Pages",
-    "section": "What I did",
-    "text": "What I did\n\nset up a non-root dev user with SSH key authentication and hardened sshd\ninstalled Quarto CLI from the official site: https://quarto.org/docs/get-started/\ncreated a Python 3.12 virtual environment at ~/venv-gpu\nregistered venv-gpu as a Jupyter kernel\ninstalled CUDA 12.4 using the local Ubuntu 24.04 CUDA installer\ndownloaded CUDA 13.3 as well but did not use it for PyTorch\nrendered the Quarto site and deployed docs/ to Apache\nkept the source repo synced to GitHub for Pages"
+    "objectID": "blog/2026/08/09/index.html#core-idea",
+    "href": "blog/2026/08/09/index.html#core-idea",
+    "title": "Git in VS Code and the Terminal: A Practical Guide",
+    "section": "🧩 Core idea",
+    "text": "🧩 Core idea\nThe Git tool in Visual Studio Code is a built-in interface that lets you perform most everyday Git operations without leaving the editor. You can stage changes, create commits, switch branches, review diffs, merge work, and push or pull updates directly from the Source Control panel. In other words, VS Code acts as a visual front-end to your local Git installation."
   },
   {
-    "objectID": "blog/2026/08/09/index.html#remote-vs-code-server-workflow",
-    "href": "blog/2026/08/09/index.html#remote-vs-code-server-workflow",
-    "title": "Deployment notes: Quarto, CUDA, Apache, and GitHub Pages",
-    "section": "Remote VS Code → Server workflow",
-    "text": "Remote VS Code → Server workflow\n\nInstall VS Code on your workstation and the Remote - SSH extension.\nAdd a host entry to ~/.ssh/config:\n\nHost xxxxx\n  HostName &lt;SERVER_IP&gt;\n  User dev\n  IdentityFile ~/.ssh/id_ed25519\n  ServerAliveInterval 60\n  ServerAliveCountMax 3\n  IdentitiesOnly yes\n\nConnect from VS Code: Command Palette → Remote-SSH: Connect to Host… → xxxxx.\nOpen /home/dev/My_Website in the SSH remote window.\nInstall these extensions on the SSH host: Python, Jupyter, Quarto.\nSelect the remote interpreter: /home/dev/venv-gpu/bin/python.\nEdit .qmd files in VS Code while the work runs on the server."
+    "objectID": "blog/2026/08/09/index.html#how-vs-code-detects-and-displays-a-git-repository",
+    "href": "blog/2026/08/09/index.html#how-vs-code-detects-and-displays-a-git-repository",
+    "title": "Git in VS Code and the Terminal: A Practical Guide",
+    "section": "📌 How VS Code detects and displays a Git repository",
+    "text": "📌 How VS Code detects and displays a Git repository\nWhen you open a folder, VS Code checks whether it contains a .git directory. If the folder is a Git repository, the Source Control panel appears automatically. In the left sidebar, you can usually see:\n\nChanges: files with unstaged edits\nStaged Changes: files prepared for the next commit\nA commit message box\nThe current branch name\nHistory or graph views if you install Git-related extensions"
   },
   {
-    "objectID": "blog/2026/08/09/index.html#exact-package-links-used",
-    "href": "blog/2026/08/09/index.html#exact-package-links-used",
-    "title": "Deployment notes: Quarto, CUDA, Apache, and GitHub Pages",
-    "section": "Exact package links used",
-    "text": "Exact package links used\n\nQuarto CLI: https://quarto.org/docs/get-started/\nNVIDIA CUDA local installer page: https://developer.nvidia.com/cuda-downloads?target_os=Linux&target_arch=x86_64&Distribution=Ubuntu&target_version=26.04&target_type=deb_local"
+    "objectID": "blog/2026/08/09/index.html#everyday-workflow-in-vs-code-git",
+    "href": "blog/2026/08/09/index.html#everyday-workflow-in-vs-code-git",
+    "title": "Git in VS Code and the Terminal: A Practical Guide",
+    "section": "🛠️ Everyday workflow in VS Code Git",
+    "text": "🛠️ Everyday workflow in VS Code Git\n\n1. View changes\nModified files appear under Changes. Clicking a file opens a diff view where the left side shows the previous version and the right side shows the current version. In this view, green usually means added content and red means removed content.\n\n\n2. Stage changes\nYou can stage individual lines, individual files, or all changes at once. Staged items move from Changes to Staged Changes.\n\n\n3. Commit\nYou type a commit message and press Ctrl+Enter or click Commit. VS Code runs the Git commit operation for you behind the scenes.\n\n\n4. Push and pull\nA small cloud-like icon appears in the bottom-left corner of the window when your repository has remote changes. Clicking it will push or pull depending on whether you have outgoing or incoming commits.\n\n\n5. Branching\nYou can click the branch name in the lower-left corner to create a new branch, switch branches, delete branches, or compare branches.\n\n\n6. Merge\nTo merge another branch into the current one, switch to the target branch and use the command palette with Git: Merge Branch. VS Code also provides a visual way to resolve conflicts by showing Current Change, Incoming Change, Both, and Compare."
   },
   {
-    "objectID": "blog/2026/08/09/index.html#cuda-installation-and-compatibility",
-    "href": "blog/2026/08/09/index.html#cuda-installation-and-compatibility",
-    "title": "Deployment notes: Quarto, CUDA, Apache, and GitHub Pages",
-    "section": "CUDA installation and compatibility",
-    "text": "CUDA installation and compatibility\nI downloaded both the CUDA 13.3 and CUDA 12.4 local installers from the NVIDIA page. The 13.3 repo was attempted, but the working install was CUDA 12.4 using the Ubuntu 24.04 local installer.\nThe commands used were:\nwget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64/cuda-ubuntu2204.pin\nsudo mv cuda-ubuntu2204.pin /etc/apt/preferences.d/cuda-repository-pin-600\nwget https://developer.download.nvidia.com/compute/cuda/12.4.0/local_installers/cuda-repo-ubuntu2204-12-4-local_12.4.0-550.54.14-1_amd64.deb\nsudo dpkg -i cuda-repo-ubuntu2204-12-4-local_12.4.0-550.54.14-1_amd64.deb\nsudo cp /var/cuda-repo-ubuntu2204-12-4-local/cuda-*-keyring.gpg /usr/share/keyrings/\nsudo apt update\nsudo apt install -y cuda-toolkit-12-4\n\nWhy 12.4 succeeded on Ubuntu 26.04\nThe cuda-repo-ubuntu2404-12-4-local package is self-contained and creates its own local apt repository and keyring. That made it usable on Ubuntu 26.04 even though NVIDIA had not published a complete 26.04 CUDA repo. In contrast, the 26.04 CUDA repo was incomplete and therefore not reliable.\nPyTorch compatibility:\n\nInstalled torch 2.6.0+cu124, torchvision 0.21.0+cu124, torchaudio 2.6.0+cu124\nVerified torch.cuda.is_available() and GPU detection on the Quadro T1000 Max-Q\nConfirmed PyTorch cu124 works with CUDA 12.4\nNoted that CUDA 13.x is not yet supported by these GPU PyTorch wheels for the Python versions in use"
+    "objectID": "blog/2026/08/09/index.html#advanced-features",
+    "href": "blog/2026/08/09/index.html#advanced-features",
+    "title": "Git in VS Code and the Terminal: A Practical Guide",
+    "section": "🔍 Advanced features",
+    "text": "🔍 Advanced features\n\nTimeline view\nThis shows the history of a file over time.\n\n\nCommit graph\nIf you install GitLens or Git Graph, you can see a visual commit graph with author information, commit messages, and branch relationships.\n\n\nInline blame\nHovering over a line can show who last changed it and when."
   },
   {
-    "objectID": "blog/2026/08/09/index.html#server-commands-used",
-    "href": "blog/2026/08/09/index.html#server-commands-used",
-    "title": "Deployment notes: Quarto, CUDA, Apache, and GitHub Pages",
-    "section": "Server commands used",
-    "text": "Server commands used\nsudo apt update && sudo apt upgrade -y\nsudo apt install -y build-essential curl wget git ufw software-properties-common apache2\nsudo adduser dev\nsudo usermod -aG sudo dev\nssh-keygen -t ed25519\nssh-copy-id dev@SERVER_IP\nsudo sed -i 's/#PermitRootLogin yes/PermitRootLogin no/' /etc/ssh/sshd_config\nsudo sed -i 's/#PasswordAuthentication yes/PasswordAuthentication no/' /etc/ssh/sshd_config\nsudo systemctl restart sshd\nQuarto install:\nsudo dpkg -i ~/quarto-1.10.18-linux-amd64.deb\nquarto --version\nPython, venv, Jupyter, and PyTorch:\npython3.12 -m venv ~/venv-gpu\nsource ~/venv-gpu/bin/activate\npip install -U pip setuptools wheel\npip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124\npip install jupyter ipykernel nbformat nbclient tabulate\npython -m ipykernel install --user --name venv-gpu --display-name \"Python (venv-gpu)\"\nR support for Quarto:\nsudo apt update\nsudo apt install -y r-base r-base-dev\nsudo apt install -y r-cran-knitr\nsudo apt install -y r-cran-rmarkdown"
+    "objectID": "blog/2026/08/09/index.html#under-the-hood",
+    "href": "blog/2026/08/09/index.html#under-the-hood",
+    "title": "Git in VS Code and the Terminal: A Practical Guide",
+    "section": "⚙️ Under the hood",
+    "text": "⚙️ Under the hood\nVS Code does not replace Git. It simply calls your system’s Git executable and displays the results in an easier-to-read interface. If Git is not installed, VS Code will prompt you to install it."
   },
   {
-    "objectID": "blog/2026/08/09/index.html#deployment-to-apache-and-github-pages",
-    "href": "blog/2026/08/09/index.html#deployment-to-apache-and-github-pages",
-    "title": "Deployment notes: Quarto, CUDA, Apache, and GitHub Pages",
-    "section": "Deployment to Apache and GitHub Pages",
-    "text": "Deployment to Apache and GitHub Pages\nsudo mkdir -p /var/www/mywebsite/html\nsudo rsync -av --delete docs/ /var/www/mywebsite/html/\nsudo chown -R www-data:www-data /var/www/mywebsite/html/\nsudo a2dissite 000-default.conf example.com.conf\nsudo a2ensite mywebsite.conf\nsudo a2enmod headers rewrite\nsudo apache2ctl configtest\nsudo systemctl reload apache2\nIf you use GitHub Pages from docs/, this same folder is the deploy artifact for both local Apache and remote Pages."
+    "objectID": "blog/2026/08/09/index.html#why-developers-like-vs-code-git",
+    "href": "blog/2026/08/09/index.html#why-developers-like-vs-code-git",
+    "title": "Git in VS Code and the Terminal: A Practical Guide",
+    "section": "🧭 Why developers like VS Code Git",
+    "text": "🧭 Why developers like VS Code Git\n\nIt makes staging and committing faster.\nThe diff viewer is clear and easy to inspect.\nConflict resolution is simpler than working only in the terminal.\nBranch switching is convenient without opening a shell.\nIt integrates well with remote services such as GitHub, GitLab, and Azure DevOps."
   },
   {
-    "objectID": "blog/2026/08/09/index.html#quick-update-script",
-    "href": "blog/2026/08/09/index.html#quick-update-script",
-    "title": "Deployment notes: Quarto, CUDA, Apache, and GitHub Pages",
-    "section": "Quick update script",
-    "text": "Quick update script\nCreate ~/My_Website/update-site.sh with this content:\n#!/usr/bin/env bash\nset -e\ncd \"$(dirname \"$0\")\"\nsource ~/venv-gpu/bin/activate\nquarto render\nsudo rsync -av --delete docs/ /var/www/mywebsite/html/\nsudo chown -R www-data:www-data /var/www/mywebsite/html/\nsudo systemctl reload apache2\necho \"✅ Site updated and deployed to Apache from docs/\"\nMake it executable:\nchmod +x ~/My_Website/update-site.sh\nRun it after source changes."
+    "objectID": "blog/2026/08/09/index.html#doing-the-same-work-from-the-terminal",
+    "href": "blog/2026/08/09/index.html#doing-the-same-work-from-the-terminal",
+    "title": "Git in VS Code and the Terminal: A Practical Guide",
+    "section": "🖥️ Doing the same work from the terminal",
+    "text": "🖥️ Doing the same work from the terminal\nIf you want to do everything you normally do in VS Code’s Git panel from the terminal, these are the essential commands.\n\n1. Repository setup\ngit init\ngit clone &lt;url&gt;\n\n\n2. Checking status and history\ngit status\ngit log\ngit log --oneline --graph --decorate --all\n\n\n3. Staging changes\ngit add &lt;file&gt;\ngit add .\ngit restore --staged &lt;file&gt;\n\n\n4. Committing\ngit commit -m \"your message\"\ngit commit -am \"your message\"\n\n\n5. Branching\ngit branch\ngit branch &lt;name&gt;\ngit switch &lt;name&gt;\ngit switch -c &lt;name&gt;\n\n\n6. Merging\ngit merge &lt;branch&gt;\ngit merge --abort\n\n\n7. Remote operations\ngit remote add origin &lt;url&gt;\ngit push origin &lt;branch&gt;\ngit pull origin &lt;branch&gt;\ngit push -u origin &lt;branch&gt;\n\n\n8. Undoing and fixing\ngit restore &lt;file&gt;\ngit reset --soft &lt;commit&gt;\ngit reset &lt;commit&gt;\ngit reset --hard &lt;commit&gt;\n\n\n9. Viewing diffs\ngit diff\ngit diff --cached\ngit diff &lt;commit1&gt; &lt;commit2&gt;\n\n\n10. Tags\ngit tag &lt;tagname&gt;\ngit push --tags"
   },
   {
-    "objectID": "blog/2026/08/09/index.html#lessons-learned",
-    "href": "blog/2026/08/09/index.html#lessons-learned",
-    "title": "Deployment notes: Quarto, CUDA, Apache, and GitHub Pages",
-    "section": "Lessons learned",
-    "text": "Lessons learned\n\nalways keep a second SSH session open before hardening sshd\nrsync needs the destination folder to exist (mkdir -p /var/www/mywebsite/html)\nonly enable one Apache vhost for the live site\nApache serves .html, not .qmd\nUbuntu 26.04 may need a self-contained CUDA installer repo when the upstream repo is incomplete\nuse a Python venv on Ubuntu 26.04 to avoid PEP 668 system Python restrictions\nQuarto can require external R packages like knitr and rmarkdown\nif a combined apt install command fails, install the packages separately and check package names carefully"
+    "objectID": "blog/2026/08/09/index.html#what-each-git-action-means-and-why-it-is-used",
+    "href": "blog/2026/08/09/index.html#what-each-git-action-means-and-why-it-is-used",
+    "title": "Git in VS Code and the Terminal: A Practical Guide",
+    "section": "🧠 What each Git action means and why it is used",
+    "text": "🧠 What each Git action means and why it is used\nHere is a brief explanation of the purpose of each common action.\n\ngit status: shows the current state of your working directory so you can see which files changed, staged, or remain untracked.\ngit add: moves changes into the staging area so you can prepare exactly what should be included in the next commit.\ngit commit: saves a snapshot of the staged changes into Git history with a descriptive message.\ngit push: uploads your local commits to a remote repository such as GitHub.\ngit pull: downloads the latest changes from the remote and updates your current branch.\ngit branch: lists existing branches or creates a new one to isolate work.\ngit switch: moves you to a different branch so you can work on another task or version.\ngit merge: combines the changes from one branch into another branch.\ngit log: shows the commit history so you can review what happened and when.\ngit restore: reverts changes in files or unstages them when you want to undo a mistake.\ngit reset: moves the current branch pointer to an earlier commit and is useful for undoing commits or rewriting history.\ngit diff: displays the exact line-by-line differences between versions before you commit them.\ngit tag: creates a named marker for a specific commit, commonly used for releases such as v1.0.0."
   },
   {
-    "objectID": "blog/2026/08/09/index.html#verification",
-    "href": "blog/2026/08/09/index.html#verification",
-    "title": "Deployment notes: Quarto, CUDA, Apache, and GitHub Pages",
-    "section": "Verification",
-    "text": "Verification\nnvidia-smi\nnvcc --version\nsource ~/venv-gpu/bin/activate\npython -c \"import torch; print(torch.__version__, torch.cuda.is_available(), torch.version.cuda)\"\nquarto --version\nsudo apache2ctl configtest\ncurl -I http://localhost\nThis note is now the canonical deployment log for the site and GPU environment."
+    "objectID": "blog/2026/08/09/index.html#summary-cheat-sheet",
+    "href": "blog/2026/08/09/index.html#summary-cheat-sheet",
+    "title": "Git in VS Code and the Terminal: A Practical Guide",
+    "section": "🎯 Summary cheat sheet",
+    "text": "🎯 Summary cheat sheet\nThe commands you will use most often are:\n\nCheck changes: git status\nStage changes: git add .\nCommit: git commit -m \"msg\"\nPush: git push\nPull: git pull\nSwitch branch: git switch &lt;branch&gt;\nCreate branch: git switch -c &lt;branch&gt;\nMerge: git merge &lt;branch&gt;\n\nIn short, Git helps you track, review, and share your work. VS Code makes the process visual and accessible, while the terminal gives you direct control and flexibility. Learning both is a strong foundation for productive development."
   },
   {
     "objectID": "blog/2024/01/28/index.html",

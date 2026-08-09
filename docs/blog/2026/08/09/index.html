@@ -8,9 +8,9 @@
 
 <meta name="author" content="Bo Wen">
 <meta name="dcterms.date" content="2026-08-09">
-<meta name="description" content="Deployment notes for remote editing, Quarto rendering, CUDA compatibility, and Apache + GitHub Pages publishing.">
+<meta name="description" content="A practical guide to using Git in Visual Studio Code and in the terminal, including everyday commands and their purpose.">
 
-<title>Deployment notes: Quarto, CUDA, Apache, and GitHub Pages – Bo Wen’s Website</title>
+<title>Git in VS Code and the Terminal: A Practical Guide – Bo Wen’s Website</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -118,13 +118,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <link rel="stylesheet" href="../../../../styles.css">
-<meta property="og:title" content="Deployment notes: Quarto, CUDA, Apache, and GitHub Pages – Bo Wen’s Website">
-<meta property="og:description" content="Deployment notes for remote editing, Quarto rendering, CUDA compatibility, and Apache + GitHub Pages publishing.">
-<meta property="og:image" content="img/deployment-notes.svg">
+<meta property="og:title" content="Git in VS Code and the Terminal: A Practical Guide – Bo Wen’s Website">
+<meta property="og:description" content="A practical guide to using Git in Visual Studio Code and in the terminal, including everyday commands and their purpose.">
+<meta property="og:image" content="img/git-vscode.svg">
 <meta property="og:site_name" content="Bo Wen’s Website">
-<meta name="twitter:title" content="Deployment notes: Quarto, CUDA, Apache, and GitHub Pages – Bo Wen’s Website">
-<meta name="twitter:description" content="Deployment notes for remote editing, Quarto rendering, CUDA compatibility, and Apache + GitHub Pages publishing.">
-<meta name="twitter:image" content="img/deployment-notes.svg">
+<meta name="twitter:title" content="Git in VS Code and the Terminal: A Practical Guide – Bo Wen’s Website">
+<meta name="twitter:description" content="A practical guide to using Git in Visual Studio Code and in the terminal, including everyday commands and their purpose.">
+<meta name="twitter:image" content="img/git-vscode.svg">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
@@ -344,18 +344,40 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#what-i-did" id="toc-what-i-did" class="nav-link active" data-scroll-target="#what-i-did">What I did</a></li>
-  <li><a href="#remote-vs-code-server-workflow" id="toc-remote-vs-code-server-workflow" class="nav-link" data-scroll-target="#remote-vs-code-server-workflow">Remote VS Code → Server workflow</a></li>
-  <li><a href="#exact-package-links-used" id="toc-exact-package-links-used" class="nav-link" data-scroll-target="#exact-package-links-used">Exact package links used</a></li>
-  <li><a href="#cuda-installation-and-compatibility" id="toc-cuda-installation-and-compatibility" class="nav-link" data-scroll-target="#cuda-installation-and-compatibility">CUDA installation and compatibility</a>
+  <li><a href="#core-idea" id="toc-core-idea" class="nav-link active" data-scroll-target="#core-idea">🧩 Core idea</a></li>
+  <li><a href="#how-vs-code-detects-and-displays-a-git-repository" id="toc-how-vs-code-detects-and-displays-a-git-repository" class="nav-link" data-scroll-target="#how-vs-code-detects-and-displays-a-git-repository">📌 How VS Code detects and displays a Git repository</a></li>
+  <li><a href="#everyday-workflow-in-vs-code-git" id="toc-everyday-workflow-in-vs-code-git" class="nav-link" data-scroll-target="#everyday-workflow-in-vs-code-git">🛠️ Everyday workflow in VS Code Git</a>
   <ul class="collapse">
-  <li><a href="#why-12.4-succeeded-on-ubuntu-26.04" id="toc-why-12.4-succeeded-on-ubuntu-26.04" class="nav-link" data-scroll-target="#why-12.4-succeeded-on-ubuntu-26.04">Why 12.4 succeeded on Ubuntu 26.04</a></li>
+  <li><a href="#view-changes" id="toc-view-changes" class="nav-link" data-scroll-target="#view-changes">1. View changes</a></li>
+  <li><a href="#stage-changes" id="toc-stage-changes" class="nav-link" data-scroll-target="#stage-changes">2. Stage changes</a></li>
+  <li><a href="#commit" id="toc-commit" class="nav-link" data-scroll-target="#commit">3. Commit</a></li>
+  <li><a href="#push-and-pull" id="toc-push-and-pull" class="nav-link" data-scroll-target="#push-and-pull">4. Push and pull</a></li>
+  <li><a href="#branching" id="toc-branching" class="nav-link" data-scroll-target="#branching">5. Branching</a></li>
+  <li><a href="#merge" id="toc-merge" class="nav-link" data-scroll-target="#merge">6. Merge</a></li>
   </ul></li>
-  <li><a href="#server-commands-used" id="toc-server-commands-used" class="nav-link" data-scroll-target="#server-commands-used">Server commands used</a></li>
-  <li><a href="#deployment-to-apache-and-github-pages" id="toc-deployment-to-apache-and-github-pages" class="nav-link" data-scroll-target="#deployment-to-apache-and-github-pages">Deployment to Apache and GitHub Pages</a></li>
-  <li><a href="#quick-update-script" id="toc-quick-update-script" class="nav-link" data-scroll-target="#quick-update-script">Quick update script</a></li>
-  <li><a href="#lessons-learned" id="toc-lessons-learned" class="nav-link" data-scroll-target="#lessons-learned">Lessons learned</a></li>
-  <li><a href="#verification" id="toc-verification" class="nav-link" data-scroll-target="#verification">Verification</a></li>
+  <li><a href="#advanced-features" id="toc-advanced-features" class="nav-link" data-scroll-target="#advanced-features">🔍 Advanced features</a>
+  <ul class="collapse">
+  <li><a href="#timeline-view" id="toc-timeline-view" class="nav-link" data-scroll-target="#timeline-view">Timeline view</a></li>
+  <li><a href="#commit-graph" id="toc-commit-graph" class="nav-link" data-scroll-target="#commit-graph">Commit graph</a></li>
+  <li><a href="#inline-blame" id="toc-inline-blame" class="nav-link" data-scroll-target="#inline-blame">Inline blame</a></li>
+  </ul></li>
+  <li><a href="#under-the-hood" id="toc-under-the-hood" class="nav-link" data-scroll-target="#under-the-hood">⚙️ Under the hood</a></li>
+  <li><a href="#why-developers-like-vs-code-git" id="toc-why-developers-like-vs-code-git" class="nav-link" data-scroll-target="#why-developers-like-vs-code-git">🧭 Why developers like VS Code Git</a></li>
+  <li><a href="#doing-the-same-work-from-the-terminal" id="toc-doing-the-same-work-from-the-terminal" class="nav-link" data-scroll-target="#doing-the-same-work-from-the-terminal">🖥️ Doing the same work from the terminal</a>
+  <ul class="collapse">
+  <li><a href="#repository-setup" id="toc-repository-setup" class="nav-link" data-scroll-target="#repository-setup">1. Repository setup</a></li>
+  <li><a href="#checking-status-and-history" id="toc-checking-status-and-history" class="nav-link" data-scroll-target="#checking-status-and-history">2. Checking status and history</a></li>
+  <li><a href="#staging-changes" id="toc-staging-changes" class="nav-link" data-scroll-target="#staging-changes">3. Staging changes</a></li>
+  <li><a href="#committing" id="toc-committing" class="nav-link" data-scroll-target="#committing">4. Committing</a></li>
+  <li><a href="#branching-1" id="toc-branching-1" class="nav-link" data-scroll-target="#branching-1">5. Branching</a></li>
+  <li><a href="#merging" id="toc-merging" class="nav-link" data-scroll-target="#merging">6. Merging</a></li>
+  <li><a href="#remote-operations" id="toc-remote-operations" class="nav-link" data-scroll-target="#remote-operations">7. Remote operations</a></li>
+  <li><a href="#undoing-and-fixing" id="toc-undoing-and-fixing" class="nav-link" data-scroll-target="#undoing-and-fixing">8. Undoing and fixing</a></li>
+  <li><a href="#viewing-diffs" id="toc-viewing-diffs" class="nav-link" data-scroll-target="#viewing-diffs">9. Viewing diffs</a></li>
+  <li><a href="#tags" id="toc-tags" class="nav-link" data-scroll-target="#tags">10. Tags</a></li>
+  </ul></li>
+  <li><a href="#what-each-git-action-means-and-why-it-is-used" id="toc-what-each-git-action-means-and-why-it-is-used" class="nav-link" data-scroll-target="#what-each-git-action-means-and-why-it-is-used">🧠 What each Git action means and why it is used</a></li>
+  <li><a href="#summary-cheat-sheet" id="toc-summary-cheat-sheet" class="nav-link" data-scroll-target="#summary-cheat-sheet">🎯 Summary cheat sheet</a></li>
   </ul>
 </nav>
     </div>
@@ -365,19 +387,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Deployment notes: Quarto, CUDA, Apache, and GitHub Pages</h1>
+<h1 class="title">Git in VS Code and the Terminal: A Practical Guide</h1>
   <div class="quarto-categories">
-    <div class="quarto-category">Deployment</div>
-    <div class="quarto-category">CUDA</div>
-    <div class="quarto-category">Quarto</div>
-    <div class="quarto-category">Apache</div>
-    <div class="quarto-category">GitHub</div>
+    <div class="quarto-category">Git</div>
+    <div class="quarto-category">VS Code</div>
+    <div class="quarto-category">Version Control</div>
+    <div class="quarto-category">Terminal</div>
   </div>
   </div>
 
 <div>
   <div class="description">
-    Deployment notes for remote editing, Quarto rendering, CUDA compatibility, and Apache + GitHub Pages publishing.
+    A practical guide to using Git in Visual Studio Code and in the terminal, including everyday commands and their purpose.
   </div>
 </div>
 
@@ -406,149 +427,174 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>This post records the final deployment workflow for the server and website, including: remote VS Code editing, Quarto rendering, CUDA compatibility, local Apache deployment, and GitHub Pages publishing.</p>
-<section id="what-i-did" class="level2">
-<h2 class="anchored" data-anchor-id="what-i-did">What I did</h2>
+<p>Git is one of the most important tools for modern software development. It helps you keep track of changes, collaborate with others, and safely manage different versions of a project. In practice, developers often use Git in two ways: through the Visual Studio Code interface or directly in the terminal. Both approaches are useful, and understanding the connection between them makes daily work much easier.</p>
+<section id="core-idea" class="level2">
+<h2 class="anchored" data-anchor-id="core-idea">🧩 Core idea</h2>
+<p>The Git tool in Visual Studio Code is a built-in interface that lets you perform most everyday Git operations without leaving the editor. You can stage changes, create commits, switch branches, review diffs, merge work, and push or pull updates directly from the Source Control panel. In other words, VS Code acts as a visual front-end to your local Git installation.</p>
+</section>
+<section id="how-vs-code-detects-and-displays-a-git-repository" class="level2">
+<h2 class="anchored" data-anchor-id="how-vs-code-detects-and-displays-a-git-repository">📌 How VS Code detects and displays a Git repository</h2>
+<p>When you open a folder, VS Code checks whether it contains a <code>.git</code> directory. If the folder is a Git repository, the Source Control panel appears automatically. In the left sidebar, you can usually see:</p>
 <ul>
-<li>set up a non-root <code>dev</code> user with SSH key authentication and hardened <code>sshd</code></li>
-<li>installed Quarto CLI from the official site: https://quarto.org/docs/get-started/</li>
-<li>created a Python 3.12 virtual environment at <code>~/venv-gpu</code></li>
-<li>registered <code>venv-gpu</code> as a Jupyter kernel</li>
-<li>installed CUDA 12.4 using the local Ubuntu 24.04 CUDA installer</li>
-<li>downloaded CUDA 13.3 as well but did not use it for PyTorch</li>
-<li>rendered the Quarto site and deployed <code>docs/</code> to Apache</li>
-<li>kept the source repo synced to GitHub for Pages</li>
+<li>Changes: files with unstaged edits</li>
+<li>Staged Changes: files prepared for the next commit</li>
+<li>A commit message box</li>
+<li>The current branch name</li>
+<li>History or graph views if you install Git-related extensions</li>
 </ul>
 </section>
-<section id="remote-vs-code-server-workflow" class="level2">
-<h2 class="anchored" data-anchor-id="remote-vs-code-server-workflow">Remote VS Code → Server workflow</h2>
-<ol type="1">
-<li>Install VS Code on your workstation and the Remote - SSH extension.</li>
-<li>Add a host entry to <code>~/.ssh/config</code>:</li>
-</ol>
-<pre class="text"><code>Host xxxxx
-  HostName &lt;SERVER_IP&gt;
-  User dev
-  IdentityFile ~/.ssh/id_ed25519
-  ServerAliveInterval 60
-  ServerAliveCountMax 3
-  IdentitiesOnly yes</code></pre>
-<ol start="3" type="1">
-<li>Connect from VS Code: Command Palette → Remote-SSH: Connect to Host… → <code>xxxxx</code>.</li>
-<li>Open <code>/home/dev/My_Website</code> in the SSH remote window.</li>
-<li>Install these extensions on the SSH host: Python, Jupyter, Quarto.</li>
-<li>Select the remote interpreter: <code>/home/dev/venv-gpu/bin/python</code>.</li>
-<li>Edit <code>.qmd</code> files in VS Code while the work runs on the server.</li>
-</ol>
+<section id="everyday-workflow-in-vs-code-git" class="level2">
+<h2 class="anchored" data-anchor-id="everyday-workflow-in-vs-code-git">🛠️ Everyday workflow in VS Code Git</h2>
+<section id="view-changes" class="level3">
+<h3 class="anchored" data-anchor-id="view-changes">1. View changes</h3>
+<p>Modified files appear under Changes. Clicking a file opens a diff view where the left side shows the previous version and the right side shows the current version. In this view, green usually means added content and red means removed content.</p>
 </section>
-<section id="exact-package-links-used" class="level2">
-<h2 class="anchored" data-anchor-id="exact-package-links-used">Exact package links used</h2>
+<section id="stage-changes" class="level3">
+<h3 class="anchored" data-anchor-id="stage-changes">2. Stage changes</h3>
+<p>You can stage individual lines, individual files, or all changes at once. Staged items move from Changes to Staged Changes.</p>
+</section>
+<section id="commit" class="level3">
+<h3 class="anchored" data-anchor-id="commit">3. Commit</h3>
+<p>You type a commit message and press Ctrl+Enter or click Commit. VS Code runs the Git commit operation for you behind the scenes.</p>
+</section>
+<section id="push-and-pull" class="level3">
+<h3 class="anchored" data-anchor-id="push-and-pull">4. Push and pull</h3>
+<p>A small cloud-like icon appears in the bottom-left corner of the window when your repository has remote changes. Clicking it will push or pull depending on whether you have outgoing or incoming commits.</p>
+</section>
+<section id="branching" class="level3">
+<h3 class="anchored" data-anchor-id="branching">5. Branching</h3>
+<p>You can click the branch name in the lower-left corner to create a new branch, switch branches, delete branches, or compare branches.</p>
+</section>
+<section id="merge" class="level3">
+<h3 class="anchored" data-anchor-id="merge">6. Merge</h3>
+<p>To merge another branch into the current one, switch to the target branch and use the command palette with Git: Merge Branch. VS Code also provides a visual way to resolve conflicts by showing Current Change, Incoming Change, Both, and Compare.</p>
+</section>
+</section>
+<section id="advanced-features" class="level2">
+<h2 class="anchored" data-anchor-id="advanced-features">🔍 Advanced features</h2>
+<section id="timeline-view" class="level3">
+<h3 class="anchored" data-anchor-id="timeline-view">Timeline view</h3>
+<p>This shows the history of a file over time.</p>
+</section>
+<section id="commit-graph" class="level3">
+<h3 class="anchored" data-anchor-id="commit-graph">Commit graph</h3>
+<p>If you install GitLens or Git Graph, you can see a visual commit graph with author information, commit messages, and branch relationships.</p>
+</section>
+<section id="inline-blame" class="level3">
+<h3 class="anchored" data-anchor-id="inline-blame">Inline blame</h3>
+<p>Hovering over a line can show who last changed it and when.</p>
+</section>
+</section>
+<section id="under-the-hood" class="level2">
+<h2 class="anchored" data-anchor-id="under-the-hood">⚙️ Under the hood</h2>
+<p>VS Code does not replace Git. It simply calls your system’s Git executable and displays the results in an easier-to-read interface. If Git is not installed, VS Code will prompt you to install it.</p>
+</section>
+<section id="why-developers-like-vs-code-git" class="level2">
+<h2 class="anchored" data-anchor-id="why-developers-like-vs-code-git">🧭 Why developers like VS Code Git</h2>
 <ul>
-<li>Quarto CLI: https://quarto.org/docs/get-started/</li>
-<li>NVIDIA CUDA local installer page: https://developer.nvidia.com/cuda-downloads?target_os=Linux&amp;target_arch=x86_64&amp;Distribution=Ubuntu&amp;target_version=26.04&amp;target_type=deb_local</li>
+<li>It makes staging and committing faster.</li>
+<li>The diff viewer is clear and easy to inspect.</li>
+<li>Conflict resolution is simpler than working only in the terminal.</li>
+<li>Branch switching is convenient without opening a shell.</li>
+<li>It integrates well with remote services such as GitHub, GitLab, and Azure DevOps.</li>
 </ul>
 </section>
-<section id="cuda-installation-and-compatibility" class="level2">
-<h2 class="anchored" data-anchor-id="cuda-installation-and-compatibility">CUDA installation and compatibility</h2>
-<p>I downloaded both the CUDA 13.3 and CUDA 12.4 local installers from the NVIDIA page. The 13.3 repo was attempted, but the working install was CUDA 12.4 using the Ubuntu 24.04 local installer.</p>
-<p>The commands used were:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64/cuda-ubuntu2204.pin</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> mv cuda-ubuntu2204.pin /etc/apt/preferences.d/cuda-repository-pin-600</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://developer.download.nvidia.com/compute/cuda/12.4.0/local_installers/cuda-repo-ubuntu2204-12-4-local_12.4.0-550.54.14-1_amd64.deb</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> dpkg <span class="at">-i</span> cuda-repo-ubuntu2204-12-4-local_12.4.0-550.54.14-1_amd64.deb</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> cp /var/cuda-repo-ubuntu2204-12-4-local/cuda-<span class="pp">*</span>-keyring.gpg /usr/share/keyrings/</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt update</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install <span class="at">-y</span> cuda-toolkit-12-4</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<section id="why-12.4-succeeded-on-ubuntu-26.04" class="level3">
-<h3 class="anchored" data-anchor-id="why-12.4-succeeded-on-ubuntu-26.04">Why 12.4 succeeded on Ubuntu 26.04</h3>
-<p>The <code>cuda-repo-ubuntu2404-12-4-local</code> package is self-contained and creates its own local apt repository and keyring. That made it usable on Ubuntu 26.04 even though NVIDIA had not published a complete 26.04 CUDA repo. In contrast, the 26.04 CUDA repo was incomplete and therefore not reliable.</p>
-<p>PyTorch compatibility:</p>
+<section id="doing-the-same-work-from-the-terminal" class="level2">
+<h2 class="anchored" data-anchor-id="doing-the-same-work-from-the-terminal">🖥️ Doing the same work from the terminal</h2>
+<p>If you want to do everything you normally do in VS Code’s Git panel from the terminal, these are the essential commands.</p>
+<section id="repository-setup" class="level3">
+<h3 class="anchored" data-anchor-id="repository-setup">1. Repository setup</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> init</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="op">&lt;</span>url<span class="op">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="checking-status-and-history" class="level3">
+<h3 class="anchored" data-anchor-id="checking-status-and-history">2. Checking status and history</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--oneline</span> <span class="at">--graph</span> <span class="at">--decorate</span> <span class="at">--all</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="staging-changes" class="level3">
+<h3 class="anchored" data-anchor-id="staging-changes">3. Staging changes</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add <span class="op">&lt;</span>file<span class="op">&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add .</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> restore <span class="at">--staged</span> <span class="op">&lt;</span>file<span class="op">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="committing" class="level3">
+<h3 class="anchored" data-anchor-id="committing">4. Committing</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"your message"</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-am</span> <span class="st">"your message"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="branching-1" class="level3">
+<h3 class="anchored" data-anchor-id="branching-1">5. Branching</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch <span class="op">&lt;</span>name<span class="op">&gt;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="op">&lt;</span>name<span class="op">&gt;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-c</span> <span class="op">&lt;</span>name<span class="op">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="merging" class="level3">
+<h3 class="anchored" data-anchor-id="merging">6. Merging</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> merge <span class="op">&lt;</span>branch<span class="op">&gt;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> merge <span class="at">--abort</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="remote-operations" class="level3">
+<h3 class="anchored" data-anchor-id="remote-operations">7. Remote operations</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote add origin <span class="op">&lt;</span>url<span class="op">&gt;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push origin <span class="op">&lt;</span>branch<span class="op">&gt;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull origin <span class="op">&lt;</span>branch<span class="op">&gt;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">-u</span> origin <span class="op">&lt;</span>branch<span class="op">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="undoing-and-fixing" class="level3">
+<h3 class="anchored" data-anchor-id="undoing-and-fixing">8. Undoing and fixing</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> restore <span class="op">&lt;</span>file<span class="op">&gt;</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> reset <span class="at">--soft</span> <span class="op">&lt;</span>commit<span class="op">&gt;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> reset <span class="op">&lt;</span>commit<span class="op">&gt;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> reset <span class="at">--hard</span> <span class="op">&lt;</span>commit<span class="op">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="viewing-diffs" class="level3">
+<h3 class="anchored" data-anchor-id="viewing-diffs">9. Viewing diffs</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--cached</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="op">&lt;</span>commit1<span class="op">&gt;</span> <span class="op">&lt;</span>commit2<span class="op">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="tags" class="level3">
+<h3 class="anchored" data-anchor-id="tags">10. Tags</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> tag <span class="op">&lt;</span>tagname<span class="op">&gt;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">--tags</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="what-each-git-action-means-and-why-it-is-used" class="level2">
+<h2 class="anchored" data-anchor-id="what-each-git-action-means-and-why-it-is-used">🧠 What each Git action means and why it is used</h2>
+<p>Here is a brief explanation of the purpose of each common action.</p>
 <ul>
-<li>Installed <code>torch 2.6.0+cu124</code>, <code>torchvision 0.21.0+cu124</code>, <code>torchaudio 2.6.0+cu124</code></li>
-<li>Verified <code>torch.cuda.is_available()</code> and GPU detection on the Quadro T1000 Max-Q</li>
-<li>Confirmed PyTorch cu124 works with CUDA 12.4</li>
-<li>Noted that CUDA 13.x is not yet supported by these GPU PyTorch wheels for the Python versions in use</li>
+<li><code>git status</code>: shows the current state of your working directory so you can see which files changed, staged, or remain untracked.</li>
+<li><code>git add</code>: moves changes into the staging area so you can prepare exactly what should be included in the next commit.</li>
+<li><code>git commit</code>: saves a snapshot of the staged changes into Git history with a descriptive message.</li>
+<li><code>git push</code>: uploads your local commits to a remote repository such as GitHub.</li>
+<li><code>git pull</code>: downloads the latest changes from the remote and updates your current branch.</li>
+<li><code>git branch</code>: lists existing branches or creates a new one to isolate work.</li>
+<li><code>git switch</code>: moves you to a different branch so you can work on another task or version.</li>
+<li><code>git merge</code>: combines the changes from one branch into another branch.</li>
+<li><code>git log</code>: shows the commit history so you can review what happened and when.</li>
+<li><code>git restore</code>: reverts changes in files or unstages them when you want to undo a mistake.</li>
+<li><code>git reset</code>: moves the current branch pointer to an earlier commit and is useful for undoing commits or rewriting history.</li>
+<li><code>git diff</code>: displays the exact line-by-line differences between versions before you commit them.</li>
+<li><code>git tag</code>: creates a named marker for a specific commit, commonly used for releases such as <code>v1.0.0</code>.</li>
 </ul>
 </section>
-</section>
-<section id="server-commands-used" class="level2">
-<h2 class="anchored" data-anchor-id="server-commands-used">Server commands used</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt update <span class="kw">&amp;&amp;</span> <span class="fu">sudo</span> apt upgrade <span class="at">-y</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install <span class="at">-y</span> build-essential curl wget git ufw software-properties-common apache2</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> adduser dev</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> usermod <span class="at">-aG</span> sudo dev</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh-keygen</span> <span class="at">-t</span> ed25519</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="ex">ssh-copy-id</span> dev@SERVER_IP</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> sed <span class="at">-i</span> <span class="st">'s/#PermitRootLogin yes/PermitRootLogin no/'</span> /etc/ssh/sshd_config</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> sed <span class="at">-i</span> <span class="st">'s/#PasswordAuthentication yes/PasswordAuthentication no/'</span> /etc/ssh/sshd_config</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl restart sshd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Quarto install:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> dpkg <span class="at">-i</span> ~/quarto-1.10.18-linux-amd64.deb</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> <span class="at">--version</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Python, venv, Jupyter, and PyTorch:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3.12</span> <span class="at">-m</span> venv ~/venv-gpu</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> ~/venv-gpu/bin/activate</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-U</span> pip setuptools wheel</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install torch torchvision torchaudio <span class="at">--index-url</span> https://download.pytorch.org/whl/cu124</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install jupyter ipykernel nbformat nbclient tabulate</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> ipykernel install <span class="at">--user</span> <span class="at">--name</span> venv-gpu <span class="at">--display-name</span> <span class="st">"Python (venv-gpu)"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>R support for Quarto:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt update</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install <span class="at">-y</span> r-base r-base-dev</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install <span class="at">-y</span> r-cran-knitr</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install <span class="at">-y</span> r-cran-rmarkdown</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="deployment-to-apache-and-github-pages" class="level2">
-<h2 class="anchored" data-anchor-id="deployment-to-apache-and-github-pages">Deployment to Apache and GitHub Pages</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> mkdir <span class="at">-p</span> /var/www/mywebsite/html</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> rsync <span class="at">-av</span> <span class="at">--delete</span> docs/ /var/www/mywebsite/html/</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> chown <span class="at">-R</span> www-data:www-data /var/www/mywebsite/html/</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> a2dissite 000-default.conf example.com.conf</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> a2ensite mywebsite.conf</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> a2enmod headers rewrite</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apache2ctl configtest</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl reload apache2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>If you use GitHub Pages from <code>docs/</code>, this same folder is the deploy artifact for both local Apache and remote Pages.</p>
-</section>
-<section id="quick-update-script" class="level2">
-<h2 class="anchored" data-anchor-id="quick-update-script">Quick update script</h2>
-<p>Create <code>~/My_Website/update-site.sh</code> with this content:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/usr/bin/env bash</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="bu">set</span> <span class="at">-e</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">"</span><span class="va">$(</span><span class="fu">dirname</span> <span class="st">"</span><span class="va">$0</span><span class="st">"</span><span class="va">)</span><span class="st">"</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> ~/venv-gpu/bin/activate</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> rsync <span class="at">-av</span> <span class="at">--delete</span> docs/ /var/www/mywebsite/html/</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> chown <span class="at">-R</span> www-data:www-data /var/www/mywebsite/html/</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl reload apache2</span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"✅ Site updated and deployed to Apache from docs/"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Make it executable:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> +x ~/My_Website/update-site.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Run it after source changes.</p>
-</section>
-<section id="lessons-learned" class="level2">
-<h2 class="anchored" data-anchor-id="lessons-learned">Lessons learned</h2>
+<section id="summary-cheat-sheet" class="level2">
+<h2 class="anchored" data-anchor-id="summary-cheat-sheet">🎯 Summary cheat sheet</h2>
+<p>The commands you will use most often are:</p>
 <ul>
-<li>always keep a second SSH session open before hardening <code>sshd</code></li>
-<li><code>rsync</code> needs the destination folder to exist (<code>mkdir -p /var/www/mywebsite/html</code>)</li>
-<li>only enable one Apache vhost for the live site</li>
-<li>Apache serves <code>.html</code>, not <code>.qmd</code></li>
-<li>Ubuntu 26.04 may need a self-contained CUDA installer repo when the upstream repo is incomplete</li>
-<li>use a Python venv on Ubuntu 26.04 to avoid PEP 668 system Python restrictions</li>
-<li>Quarto can require external R packages like <code>knitr</code> and <code>rmarkdown</code></li>
-<li>if a combined <code>apt install</code> command fails, install the packages separately and check package names carefully</li>
+<li>Check changes: <code>git status</code></li>
+<li>Stage changes: <code>git add .</code></li>
+<li>Commit: <code>git commit -m "msg"</code></li>
+<li>Push: <code>git push</code></li>
+<li>Pull: <code>git pull</code></li>
+<li>Switch branch: <code>git switch &lt;branch&gt;</code></li>
+<li>Create branch: <code>git switch -c &lt;branch&gt;</code></li>
+<li>Merge: <code>git merge &lt;branch&gt;</code></li>
 </ul>
-</section>
-<section id="verification" class="level2">
-<h2 class="anchored" data-anchor-id="verification">Verification</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">nvidia-smi</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="ex">nvcc</span> <span class="at">--version</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> ~/venv-gpu/bin/activate</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-c</span> <span class="st">"import torch; print(torch.__version__, torch.cuda.is_available(), torch.version.cuda)"</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> <span class="at">--version</span></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apache2ctl configtest</span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-I</span> http://localhost</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>This note is now the canonical deployment log for the site and GPU environment.</p>
+<p>In short, Git helps you track, review, and share your work. VS Code makes the process visual and accessible, while the terminal gives you direct control and flexibility. Learning both is a strong foundation for productive development.</p>
 
 
 </section>

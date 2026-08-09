@@ -1,21 +1,20 @@
 ---
-title: "Deployment notes: Quarto, CUDA, Apache, and GitHub Pages"
+title: "Git in VS Code and the Terminal: A Practical Guide"
 author:
   - name: Bo Wen
     url: https://scholar.google.co.uk/citations?user=cZKe8UMAAAAJ&hl=en
 date: 2026-08-09
-description: "Deployment notes for remote editing, Quarto rendering, CUDA compatibility, and Apache + GitHub Pages publishing."
-image: img/deployment-notes.svg
+description: "A practical guide to using Git in Visual Studio Code and in the terminal, including everyday commands and their purpose."
+image: img/git-vscode.svg
 twitter-card:
-  image: "img/deployment-notes.svg"
+  image: "img/git-vscode.svg"
 open-graph:
-  image: "img/deployment-notes.svg"
+  image: "img/git-vscode.svg"
 categories:
-  - Deployment
-  - CUDA
-  - Quarto
-  - Apache
-  - GitHub
+  - Git
+  - VS Code
+  - Version Control
+  - Terminal
 format:
   html:
     code-fold: true
@@ -26,173 +25,186 @@ execute:
   echo: true
 ---
 
-This post records the final deployment workflow for the server and website, including: remote VS Code editing, Quarto rendering, CUDA compatibility, local Apache deployment, and GitHub Pages publishing.
+Git is one of the most important tools for modern software development. It helps you keep track of changes, collaborate with others, and safely manage different versions of a project. In practice, developers often use Git in two ways: through the Visual Studio Code interface or directly in the terminal. Both approaches are useful, and understanding the connection between them makes daily work much easier.
 
-## What I did
+## 🧩 Core idea
 
-- set up a non-root `dev` user with SSH key authentication and hardened `sshd`
-- installed Quarto CLI from the official site: https://quarto.org/docs/get-started/
-- created a Python 3.12 virtual environment at `~/venv-gpu`
-- registered `venv-gpu` as a Jupyter kernel
-- installed CUDA 12.4 using the local Ubuntu 24.04 CUDA installer
-- downloaded CUDA 13.3 as well but did not use it for PyTorch
-- rendered the Quarto site and deployed `docs/` to Apache
-- kept the source repo synced to GitHub for Pages
+The Git tool in Visual Studio Code is a built-in interface that lets you perform most everyday Git operations without leaving the editor. You can stage changes, create commits, switch branches, review diffs, merge work, and push or pull updates directly from the Source Control panel. In other words, VS Code acts as a visual front-end to your local Git installation.
 
-## Remote VS Code → Server workflow
+## 📌 How VS Code detects and displays a Git repository
 
-1. Install VS Code on your workstation and the Remote - SSH extension.
-2. Add a host entry to `~/.ssh/config`:
+When you open a folder, VS Code checks whether it contains a `.git` directory. If the folder is a Git repository, the Source Control panel appears automatically. In the left sidebar, you can usually see:
 
-```text
-Host xxxxx
-  HostName <SERVER_IP>
-  User dev
-  IdentityFile ~/.ssh/id_ed25519
-  ServerAliveInterval 60
-  ServerAliveCountMax 3
-  IdentitiesOnly yes
-```
+- Changes: files with unstaged edits
+- Staged Changes: files prepared for the next commit
+- A commit message box
+- The current branch name
+- History or graph views if you install Git-related extensions
 
-3. Connect from VS Code: Command Palette → Remote-SSH: Connect to Host… → `xxxxx`.
-4. Open `/home/dev/My_Website` in the SSH remote window.
-5. Install these extensions on the SSH host: Python, Jupyter, Quarto.
-6. Select the remote interpreter: `/home/dev/venv-gpu/bin/python`.
-7. Edit `.qmd` files in VS Code while the work runs on the server.
+## 🛠️ Everyday workflow in VS Code Git
 
-## Exact package links used
+### 1. View changes
 
-- Quarto CLI: https://quarto.org/docs/get-started/
-- NVIDIA CUDA local installer page: https://developer.nvidia.com/cuda-downloads?target_os=Linux&target_arch=x86_64&Distribution=Ubuntu&target_version=26.04&target_type=deb_local
+Modified files appear under Changes. Clicking a file opens a diff view where the left side shows the previous version and the right side shows the current version. In this view, green usually means added content and red means removed content.
 
-## CUDA installation and compatibility
+### 2. Stage changes
 
-I downloaded both the CUDA 13.3 and CUDA 12.4 local installers from the NVIDIA page. The 13.3 repo was attempted, but the working install was CUDA 12.4 using the Ubuntu 24.04 local installer.
+You can stage individual lines, individual files, or all changes at once. Staged items move from Changes to Staged Changes.
 
-The commands used were:
+### 3. Commit
 
-```bash
-wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64/cuda-ubuntu2204.pin
-sudo mv cuda-ubuntu2204.pin /etc/apt/preferences.d/cuda-repository-pin-600
-wget https://developer.download.nvidia.com/compute/cuda/12.4.0/local_installers/cuda-repo-ubuntu2204-12-4-local_12.4.0-550.54.14-1_amd64.deb
-sudo dpkg -i cuda-repo-ubuntu2204-12-4-local_12.4.0-550.54.14-1_amd64.deb
-sudo cp /var/cuda-repo-ubuntu2204-12-4-local/cuda-*-keyring.gpg /usr/share/keyrings/
-sudo apt update
-sudo apt install -y cuda-toolkit-12-4
-```
+You type a commit message and press Ctrl+Enter or click Commit. VS Code runs the Git commit operation for you behind the scenes.
 
-### Why 12.4 succeeded on Ubuntu 26.04
+### 4. Push and pull
 
-The `cuda-repo-ubuntu2404-12-4-local` package is self-contained and creates its own local apt repository and keyring. That made it usable on Ubuntu 26.04 even though NVIDIA had not published a complete 26.04 CUDA repo. In contrast, the 26.04 CUDA repo was incomplete and therefore not reliable.
+A small cloud-like icon appears in the bottom-left corner of the window when your repository has remote changes. Clicking it will push or pull depending on whether you have outgoing or incoming commits.
 
-PyTorch compatibility:
+### 5. Branching
 
-- Installed `torch 2.6.0+cu124`, `torchvision 0.21.0+cu124`, `torchaudio 2.6.0+cu124`
-- Verified `torch.cuda.is_available()` and GPU detection on the Quadro T1000 Max-Q
-- Confirmed PyTorch cu124 works with CUDA 12.4
-- Noted that CUDA 13.x is not yet supported by these GPU PyTorch wheels for the Python versions in use
+You can click the branch name in the lower-left corner to create a new branch, switch branches, delete branches, or compare branches.
 
-## Server commands used
+### 6. Merge
 
-```bash
-sudo apt update && sudo apt upgrade -y
-sudo apt install -y build-essential curl wget git ufw software-properties-common apache2
-sudo adduser dev
-sudo usermod -aG sudo dev
-ssh-keygen -t ed25519
-ssh-copy-id dev@SERVER_IP
-sudo sed -i 's/#PermitRootLogin yes/PermitRootLogin no/' /etc/ssh/sshd_config
-sudo sed -i 's/#PasswordAuthentication yes/PasswordAuthentication no/' /etc/ssh/sshd_config
-sudo systemctl restart sshd
-```
+To merge another branch into the current one, switch to the target branch and use the command palette with Git: Merge Branch. VS Code also provides a visual way to resolve conflicts by showing Current Change, Incoming Change, Both, and Compare.
 
-Quarto install:
+## 🔍 Advanced features
+
+### Timeline view
+
+This shows the history of a file over time.
+
+### Commit graph
+
+If you install GitLens or Git Graph, you can see a visual commit graph with author information, commit messages, and branch relationships.
+
+### Inline blame
+
+Hovering over a line can show who last changed it and when.
+
+## ⚙️ Under the hood
+
+VS Code does not replace Git. It simply calls your system’s Git executable and displays the results in an easier-to-read interface. If Git is not installed, VS Code will prompt you to install it.
+
+## 🧭 Why developers like VS Code Git
+
+- It makes staging and committing faster.
+- The diff viewer is clear and easy to inspect.
+- Conflict resolution is simpler than working only in the terminal.
+- Branch switching is convenient without opening a shell.
+- It integrates well with remote services such as GitHub, GitLab, and Azure DevOps.
+
+## 🖥️ Doing the same work from the terminal
+
+If you want to do everything you normally do in VS Code’s Git panel from the terminal, these are the essential commands.
+
+### 1. Repository setup
 
 ```bash
-sudo dpkg -i ~/quarto-1.10.18-linux-amd64.deb
-quarto --version
+git init
+git clone <url>
 ```
 
-Python, venv, Jupyter, and PyTorch:
+### 2. Checking status and history
 
 ```bash
-python3.12 -m venv ~/venv-gpu
-source ~/venv-gpu/bin/activate
-pip install -U pip setuptools wheel
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124
-pip install jupyter ipykernel nbformat nbclient tabulate
-python -m ipykernel install --user --name venv-gpu --display-name "Python (venv-gpu)"
+git status
+git log
+git log --oneline --graph --decorate --all
 ```
 
-R support for Quarto:
+### 3. Staging changes
 
 ```bash
-sudo apt update
-sudo apt install -y r-base r-base-dev
-sudo apt install -y r-cran-knitr
-sudo apt install -y r-cran-rmarkdown
+git add <file>
+git add .
+git restore --staged <file>
 ```
 
-## Deployment to Apache and GitHub Pages
+### 4. Committing
 
 ```bash
-sudo mkdir -p /var/www/mywebsite/html
-sudo rsync -av --delete docs/ /var/www/mywebsite/html/
-sudo chown -R www-data:www-data /var/www/mywebsite/html/
-sudo a2dissite 000-default.conf example.com.conf
-sudo a2ensite mywebsite.conf
-sudo a2enmod headers rewrite
-sudo apache2ctl configtest
-sudo systemctl reload apache2
+git commit -m "your message"
+git commit -am "your message"
 ```
 
-If you use GitHub Pages from `docs/`, this same folder is the deploy artifact for both local Apache and remote Pages.
-
-## Quick update script
-
-Create `~/My_Website/update-site.sh` with this content:
+### 5. Branching
 
 ```bash
-#!/usr/bin/env bash
-set -e
-cd "$(dirname "$0")"
-source ~/venv-gpu/bin/activate
-quarto render
-sudo rsync -av --delete docs/ /var/www/mywebsite/html/
-sudo chown -R www-data:www-data /var/www/mywebsite/html/
-sudo systemctl reload apache2
-echo "✅ Site updated and deployed to Apache from docs/"
+git branch
+git branch <name>
+git switch <name>
+git switch -c <name>
 ```
 
-Make it executable:
+### 6. Merging
 
 ```bash
-chmod +x ~/My_Website/update-site.sh
+git merge <branch>
+git merge --abort
 ```
 
-Run it after source changes.
-
-## Lessons learned
-
-- always keep a second SSH session open before hardening `sshd`
-- `rsync` needs the destination folder to exist (`mkdir -p /var/www/mywebsite/html`)
-- only enable one Apache vhost for the live site
-- Apache serves `.html`, not `.qmd`
-- Ubuntu 26.04 may need a self-contained CUDA installer repo when the upstream repo is incomplete
-- use a Python venv on Ubuntu 26.04 to avoid PEP 668 system Python restrictions
-- Quarto can require external R packages like `knitr` and `rmarkdown`
-- if a combined `apt install` command fails, install the packages separately and check package names carefully
-
-## Verification
+### 7. Remote operations
 
 ```bash
-nvidia-smi
-nvcc --version
-source ~/venv-gpu/bin/activate
-python -c "import torch; print(torch.__version__, torch.cuda.is_available(), torch.version.cuda)"
-quarto --version
-sudo apache2ctl configtest
-curl -I http://localhost
+git remote add origin <url>
+git push origin <branch>
+git pull origin <branch>
+git push -u origin <branch>
 ```
 
-This note is now the canonical deployment log for the site and GPU environment.
+### 8. Undoing and fixing
+
+```bash
+git restore <file>
+git reset --soft <commit>
+git reset <commit>
+git reset --hard <commit>
+```
+
+### 9. Viewing diffs
+
+```bash
+git diff
+git diff --cached
+git diff <commit1> <commit2>
+```
+
+### 10. Tags
+
+```bash
+git tag <tagname>
+git push --tags
+```
+
+## 🧠 What each Git action means and why it is used
+
+Here is a brief explanation of the purpose of each common action.
+
+- `git status`: shows the current state of your working directory so you can see which files changed, staged, or remain untracked.
+- `git add`: moves changes into the staging area so you can prepare exactly what should be included in the next commit.
+- `git commit`: saves a snapshot of the staged changes into Git history with a descriptive message.
+- `git push`: uploads your local commits to a remote repository such as GitHub.
+- `git pull`: downloads the latest changes from the remote and updates your current branch.
+- `git branch`: lists existing branches or creates a new one to isolate work.
+- `git switch`: moves you to a different branch so you can work on another task or version.
+- `git merge`: combines the changes from one branch into another branch.
+- `git log`: shows the commit history so you can review what happened and when.
+- `git restore`: reverts changes in files or unstages them when you want to undo a mistake.
+- `git reset`: moves the current branch pointer to an earlier commit and is useful for undoing commits or rewriting history.
+- `git diff`: displays the exact line-by-line differences between versions before you commit them.
+- `git tag`: creates a named marker for a specific commit, commonly used for releases such as `v1.0.0`.
+
+## 🎯 Summary cheat sheet
+
+The commands you will use most often are:
+
+- Check changes: `git status`
+- Stage changes: `git add .`
+- Commit: `git commit -m "msg"`
+- Push: `git push`
+- Pull: `git pull`
+- Switch branch: `git switch <branch>`
+- Create branch: `git switch -c <branch>`
+- Merge: `git merge <branch>`
+
+In short, Git helps you track, review, and share your work. VS Code makes the process visual and accessible, while the terminal gives you direct control and flexibility. Learning both is a strong foundation for productive development.

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Git and VS Code illustration">
+  <rect width="1200" height="630" rx="36" fill="#0f172a"/>
+  <rect x="60" y="70" width="1080" height="490" rx="28" fill="#111827" stroke="#334155" stroke-width="4"/>
+  <circle cx="290" cy="320" r="160" fill="#1d4ed8" opacity="0.95"/>
+  <path d="M220 240h140c24 0 44 20 44 44v20h-44v-20H220v140h140v-20h44v20c0 24-20 44-44 44H220c-24 0-44-20-44-44V284c0-24 20-44 44-44Z" fill="#ffffff"/>
+  <path d="M470 210h120c42 0 76 34 76 76v58h-68v-58c0-4-3-8-8-8H470c-4 0-8 4-8 8v178c0 4 4 8 8 8h120v-58h68v58c0 42-34 76-76 76H470c-42 0-76-34-76-76V286c0-42 34-76 76-76Z" fill="#ffffff"/>
+  <rect x="730" y="185" width="300" height="260" rx="26" fill="#ffffff"/>
+  <rect x="770" y="220" width="220" height="24" rx="8" fill="#2563eb"/>
+  <rect x="770" y="270" width="180" height="18" rx="8" fill="#94a3b8"/>
+  <rect x="770" y="308" width="200" height="18" rx="8" fill="#94a3b8"/>
+  <rect x="770" y="346" width="150" height="18" rx="8" fill="#94a3b8"/>
+  <path d="M850 500c68 0 122-54 122-122h-56c0 36-29 66-66 66v56Z" fill="#22c55e"/>
+  <path d="M850 500c-68 0-122-54-122-122h56c0 36 29 66 66 66v56Z" fill="#3b82f6"/>
+  <path d="M850 500c0-68 54-122 122-122v56c-36 0-66 29-66 66h-56Z" fill="#f59e0b"/>
+  <path d="M850 500c0 68-54 122-122 122v-56c36 0 66-29 66-66h56Z" fill="#ef4444"/>
+  <text x="600" y="560" text-anchor="middle" font-family="Arial, sans-serif" font-size="44" font-weight="700" fill="#f8fafc">Git in VS Code</text>
+</svg>
