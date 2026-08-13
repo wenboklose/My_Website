@@ -25,14 +25,14 @@
     "href": "blog.html",
     "title": "Blog",
     "section": "",
-    "text": "Git\n\nVS Code\n\nVersion Control\n\nTerminal\n\n\n\nA practical guide to using Git in Visual Studio Code and in the terminal, including everyday commands and their purpose.\n\n\n\n\n\n2026-08-09\n\n\nBo Wen\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDeployment\n\nCUDA\n\nQuarto\n\nApache\n\nGitHub\n\n\n\nDeployment notes for remote editing, Quarto rendering, CUDA compatibility, and Apache + GitHub Pages publishing.\n\n\n\n\n\n2026-08-08\n\n\nBo Wen\n\n\n\n\n\nNo matching items"
+    "text": "Docker\n\nNVIDIA\n\nCUDA\n\nGPU\n\nDevOps\n\nLinux\n\n\n\nLearn how to properly configure Docker, NVIDIA container toolkit, and CUDA to run GPU workloads in containers. Includes troubleshooting tips and best practices from real-world setup.\n\n\n\n\n\n2026-08-13\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nGit\n\nVS Code\n\nVersion Control\n\nTerminal\n\n\n\nA practical guide to using Git in Visual Studio Code and in the terminal, including everyday commands and their purpose.\n\n\n\n\n\n2026-08-09\n\n\nBo Wen\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDeployment\n\nCUDA\n\nQuarto\n\nApache\n\nGitHub\n\n\n\nDeployment notes for remote editing, Quarto rendering, CUDA compatibility, and Apache + GitHub Pages publishing.\n\n\n\n\n\n2026-08-08\n\n\nBo Wen\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "blog.html#section",
     "href": "blog.html#section",
     "title": "Blog",
     "section": "",
-    "text": "Git\n\nVS Code\n\nVersion Control\n\nTerminal\n\n\n\nA practical guide to using Git in Visual Studio Code and in the terminal, including everyday commands and their purpose.\n\n\n\n\n\n2026-08-09\n\n\nBo Wen\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDeployment\n\nCUDA\n\nQuarto\n\nApache\n\nGitHub\n\n\n\nDeployment notes for remote editing, Quarto rendering, CUDA compatibility, and Apache + GitHub Pages publishing.\n\n\n\n\n\n2026-08-08\n\n\nBo Wen\n\n\n\n\n\nNo matching items"
+    "text": "Docker\n\nNVIDIA\n\nCUDA\n\nGPU\n\nDevOps\n\nLinux\n\n\n\nLearn how to properly configure Docker, NVIDIA container toolkit, and CUDA to run GPU workloads in containers. Includes troubleshooting tips and best practices from real-world setup.\n\n\n\n\n\n2026-08-13\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nGit\n\nVS Code\n\nVersion Control\n\nTerminal\n\n\n\nA practical guide to using Git in Visual Studio Code and in the terminal, including everyday commands and their purpose.\n\n\n\n\n\n2026-08-09\n\n\nBo Wen\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDeployment\n\nCUDA\n\nQuarto\n\nApache\n\nGitHub\n\n\n\nDeployment notes for remote editing, Quarto rendering, CUDA compatibility, and Apache + GitHub Pages publishing.\n\n\n\n\n\n2026-08-08\n\n\nBo Wen\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "blog.html#section-1",
@@ -126,6 +126,202 @@
     "text": "SSCI in Power System Impact Study\nSubsynchronous Test: Perform a frequency scan sweep to measure the subsynchronous impedance as seen from the inverter’s perspective over the range of 5 to 55 Hz. This is documented in ERCOT’s Dynamic Working Group Procedure Manual. Electranix’s SSCI Detailed Evaluation Using PSCAD is also a good material to read. Other methods can be found here."
   },
   {
+    "objectID": "blog/2026/08/13/index.html",
+    "href": "blog/2026/08/13/index.html",
+    "title": "Docker Setup for NVIDIA GPU and CUDA: A Complete Guide",
+    "section": "",
+    "text": "Running GPU-accelerated workloads in Docker containers is increasingly common for machine learning, scientific computing, and data processing. However, the setup requires careful coordination between Docker, the NVIDIA driver, CUDA toolkit, and the nvidia-container-toolkit. In this post, I’ll walk through a complete setup from scratch, including the common pitfalls I encountered and how to avoid them.\n\n\n\nDocker + NVIDIA GPU Architecture"
+  },
+  {
+    "objectID": "blog/2026/08/13/index.html#introduction",
+    "href": "blog/2026/08/13/index.html#introduction",
+    "title": "Docker Setup for NVIDIA GPU and CUDA: A Complete Guide",
+    "section": "",
+    "text": "Running GPU-accelerated workloads in Docker containers is increasingly common for machine learning, scientific computing, and data processing. However, the setup requires careful coordination between Docker, the NVIDIA driver, CUDA toolkit, and the nvidia-container-toolkit. In this post, I’ll walk through a complete setup from scratch, including the common pitfalls I encountered and how to avoid them.\n\n\n\nDocker + NVIDIA GPU Architecture"
+  },
+  {
+    "objectID": "blog/2026/08/13/index.html#system-information",
+    "href": "blog/2026/08/13/index.html#system-information",
+    "title": "Docker Setup for NVIDIA GPU and CUDA: A Complete Guide",
+    "section": "System Information",
+    "text": "System Information\nThis guide is based on a real setup with: - OS: Ubuntu 26.04 LTS (resolute) - GPU: NVIDIA Quadro T1000 with Max-Q - NVIDIA Driver: 595.84 - CUDA Version: 13.2 - Docker: 29.7.2"
+  },
+  {
+    "objectID": "blog/2026/08/13/index.html#part-1-initial-setup-and-docker-installation",
+    "href": "blog/2026/08/13/index.html#part-1-initial-setup-and-docker-installation",
+    "title": "Docker Setup for NVIDIA GPU and CUDA: A Complete Guide",
+    "section": "Part 1: Initial Setup and Docker Installation",
+    "text": "Part 1: Initial Setup and Docker Installation\n\nPrerequisites\nBefore starting, ensure you have: - sudo access - A Python virtual environment (optional but recommended) - System packages updated\n# Activate your Python virtualenv (optional)\nsource /path/to/venv/bin/activate\n\n# Update system packages\nsudo apt update\nsudo apt upgrade -y\nsudo apt install -y ca-certificates curl gnupg lsb-release\n\n\nAdding Docker Repository\nDocker must be installed from the official repository. Here’s where I made my first mistake:\n❌ WRONG: Using shell variable expansion in a quoted echo command:\n# DON'T do this - the variable won't expand!\necho \"deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] \\\n  https://download.docker.com/linux/ubuntu ${UBUNTU_CODENAME} stable\" | \\\n  sudo tee /etc/apt/sources.list.d/docker.list\nIf you make a typo or the variable isn’t set, you’ll end up with a literal string like 4{UBUNTU_CODENAME:-resolute} in your sources file, causing:\nError: The repository 'https://download.docker.com/linux/ubuntu 4{UBUNTU_CODENAME:-resolute} Release' \ndoes not have a Release file.\n[404  Not Found]\n✅ CORRECT: Use the explicit codename:\n# Set up Docker keyring\nsudo install -m 0755 -d /etc/apt/keyrings\nsudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc\nsudo chmod a+r /etc/apt/keyrings/docker.asc\n\n# Add repository with explicit codename (use your release: jammy, focal, resolute, etc.)\nCODENAME=\"resolute\"\nARCH=\"$(dpkg --print-architecture)\"\necho \"deb [arch=${ARCH} signed-by=/etc/apt/keyrings/docker.asc] \\\n  https://download.docker.com/linux/ubuntu ${CODENAME} stable\" | \\\n  sudo tee /etc/apt/sources.list.d/docker.list &gt; /dev/null\n\n# Verify the file looks correct\nsudo cat /etc/apt/sources.list.d/docker.list\n\n\nInstall Docker Packages\nsudo apt update\nsudo apt install -y docker-ce docker-ce-cli containerd.io \\\n  docker-buildx-plugin docker-compose-plugin\n\n\nEnable and Test Docker\n# Enable Docker to start at boot\nsudo systemctl enable --now docker\n\n# Quick test\nsudo docker run hello-world"
+  },
+  {
+    "objectID": "blog/2026/08/13/index.html#part-2-managing-docker-permissions",
+    "href": "blog/2026/08/13/index.html#part-2-managing-docker-permissions",
+    "title": "Docker Setup for NVIDIA GPU and CUDA: A Complete Guide",
+    "section": "Part 2: Managing Docker Permissions",
+    "text": "Part 2: Managing Docker Permissions\nRunning docker without sudo requires membership in the docker group. Here’s how to set it up properly:\n\nAdd User to Docker Group\nsudo usermod -aG docker \"$USER\"\nImportant: This change takes effect at the next login. You have two options:\nOption 1: Log out and log back in (recommended for production)\n# Log out and log back in\nexit\n# SSH back in or use your terminal\nOption 2: Apply immediately in current session\nnewgrp docker\n# Verify\nid  # should show docker in your groups\n\n\nVerify Docker Socket Permissions\n# Check socket ownership\nls -l /var/run/docker.sock\n# Should show: srw-rw---- 1 root docker\n\n# Verify you can use docker without sudo\ndocker version\ndocker run hello-world"
+  },
+  {
+    "objectID": "blog/2026/08/13/index.html#part-3-nvidia-container-toolkit-setup",
+    "href": "blog/2026/08/13/index.html#part-3-nvidia-container-toolkit-setup",
+    "title": "Docker Setup for NVIDIA GPU and CUDA: A Complete Guide",
+    "section": "Part 3: NVIDIA Container Toolkit Setup",
+    "text": "Part 3: NVIDIA Container Toolkit Setup\nThe NVIDIA container toolkit enables Docker to access the host’s GPU. This is the trickiest part of the setup.\n\nDownload NVIDIA Keys and Add Repository\n# Download and install NVIDIA keyring\nsudo curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | \\\n  sudo gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg\nsudo chmod a+r /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg\n\n# Add NVIDIA repository with proper signed-by declaration\nNVIDIA_KEYRING=\"/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg\"\ncurl -s -L https://nvidia.github.io/libnvidia-container/stable/deb/nvidia-container-toolkit.list | \\\n  sed \"s#deb https://#deb [signed-by=${NVIDIA_KEYRING}] https://#g\" | \\\n  sudo tee /etc/apt/sources.list.d/nvidia-container-toolkit.list &gt; /dev/null\n\n\nHandle Architecture Placeholders\nSome NVIDIA repo files contain $(ARCH) which needs to be replaced:\n# Check if your file has it\nsudo cat /etc/apt/sources.list.d/nvidia-container-toolkit.list\n\n# Replace if needed\nARCH=\"$(dpkg --print-architecture)\"\nsudo sed -i \"s|\\$(ARCH)|${ARCH}|g\" /etc/apt/sources.list.d/nvidia-container-toolkit.list\n\n\nInstall NVIDIA Container Toolkit\nsudo apt update\nsudo apt install -y nvidia-container-toolkit\n\n# Configure Docker to use NVIDIA runtime\nsudo nvidia-ctk runtime configure --runtime=docker\n\n# Restart Docker for changes to take effect\nsudo systemctl restart docker\nWhat this does: - Installs the nvidia-container-toolkit and nvidia-ctk CLI - Modifies /etc/docker/daemon.json to register the NVIDIA runtime - Enables the --gpus flag in docker run commands"
+  },
+  {
+    "objectID": "blog/2026/08/13/index.html#part-4-verify-gpu-access",
+    "href": "blog/2026/08/13/index.html#part-4-verify-gpu-access",
+    "title": "Docker Setup for NVIDIA GPU and CUDA: A Complete Guide",
+    "section": "Part 4: Verify GPU Access",
+    "text": "Part 4: Verify GPU Access\n\nCheck Host GPU\nFirst, verify your host can see the GPU:\nnvidia-smi\nExpected output:\nThu Aug 13 04:29:39 2026\n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 595.84                 Driver Version: 595.84         CUDA Version: 13.2     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n|   0  Quadro T1000 with Max-Q ...    Off |   00000000:01:00.0 Off |                  N/A |\n| N/A   37C    P8              2W /   35W |       1MiB /   4096MiB |      0%      Default |\n+-----------------------------------------------------------------------------------------+\n\n\nTest GPU Inside Container\nNow test GPU access from a Docker container:\n# Choose a CUDA image matching your driver's CUDA version\n# Your driver supports CUDA 13.2, so use an image with CUDA 13.2\ndocker run --rm --gpus all nvidia/cuda:13.2.0-runtime-ubuntu24.04 nvidia-smi\nExpected output: Same GPU info from inside the container, confirming GPU passthrough works."
+  },
+  {
+    "objectID": "blog/2026/08/13/index.html#part-5-choosing-the-right-cuda-image",
+    "href": "blog/2026/08/13/index.html#part-5-choosing-the-right-cuda-image",
+    "title": "Docker Setup for NVIDIA GPU and CUDA: A Complete Guide",
+    "section": "Part 5: Choosing the Right CUDA Image",
+    "text": "Part 5: Choosing the Right CUDA Image\nNVIDIA publishes CUDA images in three variants:\n\n\n\n\n\n\n\n\n\nImage Type\nWhen to Use\nSize\nContains\n\n\n\n\nbase\nMinimal, GPU driver only\n~1GB\nRuntime libs only\n\n\nruntime\nRunning GPU workloads\n~4GB\nCUDA runtime (no compiler)\n\n\ndevel\nBuilding CUDA code\n~10GB\nFull CUDA toolkit, nvcc, headers\n\n\n\nCompatibility rule: Your driver reports CUDA version 13.2. Use containers built for CUDA 13.2 or earlier.\n# For running ML models/apps (recommended for most users)\ndocker run --rm --gpus all \\\n  nvidia/cuda:13.2.0-runtime-ubuntu24.04 \\\n  nvidia-smi\n\n# For compiling CUDA code\ndocker run --rm --gpus all -it \\\n  nvidia/cuda:13.2.0-devel-ubuntu24.04 \\\n  nvcc --version\n\n# Minimal base image (for custom builds)\ndocker run --rm --gpus all \\\n  nvidia/cuda:13.2.0-base-ubuntu24.04 \\\n  nvidia-smi\nIf a specific tag doesn’t exist, check available tags:\ncurl -s \"https://registry.hub.docker.com/v2/repositories/nvidia/cuda/tags?page_size=100\" | \\\n  jq -r '.results[].name' | grep '^13'"
+  },
+  {
+    "objectID": "blog/2026/08/13/index.html#part-6-complete-setup-script",
+    "href": "blog/2026/08/13/index.html#part-6-complete-setup-script",
+    "title": "Docker Setup for NVIDIA GPU and CUDA: A Complete Guide",
+    "section": "Part 6: Complete Setup Script",
+    "text": "Part 6: Complete Setup Script\nHere’s a cleaned, minimal script for a fresh installation. Save as setup-docker-nvidia.sh:\n#!/usr/bin/env bash\nset -euo pipefail\n\n# Minimal, corrected script to install Docker and NVIDIA container toolkit\n# Usage: chmod +x setup-docker-nvidia.sh && ./setup-docker-nvidia.sh\n\nCODENAME=\"resolute\"  # Change to your Ubuntu release (jammy, focal, etc.)\nARCH=\"$(dpkg --print-architecture)\"\nDOCKER_KEYRING=\"/etc/apt/keyrings/docker.asc\"\nNVIDIA_KEYRING=\"/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg\"\n\necho \"=== Docker + NVIDIA Container Toolkit Setup ===\"\necho \"Codename: $CODENAME | Architecture: $ARCH\"\n\n# 1. System update and prerequisites\necho \"[1/9] Updating system packages...\"\nsudo apt update\nsudo apt upgrade -y\nsudo apt install -y ca-certificates curl gnupg lsb-release\n\n# 2. Docker: add keyring and repository\necho \"[2/9] Setting up Docker keyring...\"\nsudo install -m 0755 -d /etc/apt/keyrings\nsudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o \"${DOCKER_KEYRING}\"\nsudo chmod a+r \"${DOCKER_KEYRING}\"\n\necho \"[3/9] Adding Docker repository...\"\necho \"deb [arch=${ARCH} signed-by=${DOCKER_KEYRING}] https://download.docker.com/linux/ubuntu ${CODENAME} stable\" | \\\n  sudo tee /etc/apt/sources.list.d/docker.list &gt; /dev/null\n\n# 3. Update and install Docker\necho \"[4/9] Installing Docker packages...\"\nsudo apt update\nsudo apt install -y docker-ce docker-ce-cli containerd.io \\\n  docker-buildx-plugin docker-compose-plugin\n\n# 4. Add user to docker group\necho \"[5/9] Adding user to docker group...\"\nsudo usermod -aG docker \"$USER\"\n\n# 5. Enable and start Docker\necho \"[6/9] Enabling Docker service...\"\nsudo systemctl enable --now docker\n\n# 6. NVIDIA container toolkit\necho \"[7/9] Setting up NVIDIA container toolkit keyring...\"\nsudo curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | \\\n  sudo gpg --dearmor -o \"${NVIDIA_KEYRING}\"\nsudo chmod a+r \"${NVIDIA_KEYRING}\"\n\necho \"[8/9] Adding NVIDIA repository...\"\ncurl -s -L https://nvidia.github.io/libnvidia-container/stable/deb/nvidia-container-toolkit.list | \\\n  sed \"s#deb https://#deb [signed-by=${NVIDIA_KEYRING}] https://#g\" | \\\n  sudo tee /etc/apt/sources.list.d/nvidia-container-toolkit.list &gt; /dev/null\n\n# Replace $(ARCH) placeholder\nsudo sed -i \"s|\\$(ARCH)|${ARCH}|g\" /etc/apt/sources.list.d/nvidia-container-toolkit.list\n\n# 7. Install and configure NVIDIA toolkit\necho \"[9/9] Installing NVIDIA container toolkit...\"\nsudo apt update\nsudo apt install -y nvidia-container-toolkit\nsudo nvidia-ctk runtime configure --runtime=docker\nsudo systemctl restart docker\n\n# 8. Test\necho \"\"\necho \"=== Testing Setup ===\"\necho \"Docker version:\"\ndocker version --format 'Client: {{.Client.Version}} | Server: {{.Server.Version}}'\n\necho \"\"\necho \"Testing GPU access...\"\ndocker run --rm --gpus all nvidia/cuda:13.2.0-runtime-ubuntu24.04 nvidia-smi\n\necho \"\"\necho \"✓ Setup complete!\"\necho \"Note: Your user is now in the docker group.\"\necho \"      Log out and back in (or run 'newgrp docker') to apply the change.\"\nRun it:\nchmod +x setup-docker-nvidia.sh\n./setup-docker-nvidia.sh"
+  },
+  {
+    "objectID": "blog/2026/08/13/index.html#troubleshooting-guide",
+    "href": "blog/2026/08/13/index.html#troubleshooting-guide",
+    "title": "Docker Setup for NVIDIA GPU and CUDA: A Complete Guide",
+    "section": "Troubleshooting Guide",
+    "text": "Troubleshooting Guide\n\nIssue: permission denied while trying to connect to the docker API\nCause: User not in docker group or group membership not applied to current session.\nSolution:\n# Check current groups\nid\n\n# If docker is missing, apply group membership immediately\nnewgrp docker\n\n# Or log out and log back in\n\n\nIssue: Docker repository 404 error\nCause: Malformed sources file (literal variable expansion, wrong codename, etc.)\nSolution:\n# Inspect the file\nsudo cat /etc/apt/sources.list.d/docker.list\n\n# Fix with explicit codename\necho \"deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] \\\n  https://download.docker.com/linux/ubuntu resolute stable\" | \\\n  sudo tee /etc/apt/sources.list.d/docker.list\n\n# Update\nsudo apt update\n\n\nIssue: docker run --gpus all fails with could not select device driver\nCause: NVIDIA runtime not configured or Docker not restarted.\nSolution:\n# Verify nvidia-ctk configuration\nsudo cat /etc/docker/daemon.json | grep -A 5 nvidia\n\n# Restart Docker\nsudo systemctl restart docker\n\n# Test again\ndocker run --rm --gpus all nvidia/cuda:13.2.0-runtime-ubuntu24.04 nvidia-smi\n\n\nIssue: CUDA image tag not found\nCause: Invalid or unavailable tag.\nSolution:\n# Check available tags\ncurl -s \"https://registry.hub.docker.com/v2/repositories/nvidia/cuda/tags?page_size=100\" | \\\n  jq -r '.results[].name'\n\n# Use a valid tag matching your CUDA version\ndocker run --rm --gpus all nvidia/cuda:13.2.0-runtime-ubuntu22.04 nvidia-smi\n\n\nIssue: Duplicate CUDA APT source warnings\nCause: Multiple CUDA repos configured for the same release.\nSolution:\n# List CUDA repos\nls /etc/apt/sources.list.d | grep -i cuda\n\n# Remove duplicates (inspect first!)\nsudo rm /etc/apt/sources.list.d/&lt;duplicate&gt;.list\n\n# Update\nsudo apt update"
+  },
+  {
+    "objectID": "blog/2026/08/13/index.html#running-containers-at-boot-optional",
+    "href": "blog/2026/08/13/index.html#running-containers-at-boot-optional",
+    "title": "Docker Setup for NVIDIA GPU and CUDA: A Complete Guide",
+    "section": "Running Containers at Boot (Optional)",
+    "text": "Running Containers at Boot (Optional)\nTo start Docker containers automatically after reboot, create a systemd service:\n# System-wide service (runs as root)\nsudo tee /etc/systemd/system/my-container.service &gt; /dev/null &lt;&lt;'EOF'\n[Unit]\nDescription=My Docker Container\nAfter=docker.service\nRequires=docker.service\n\n[Service]\nRestart=always\nExecStart=/usr/bin/docker run --rm --name my-container \\\n  --gpus all \\\n  -p 8080:80 \\\n  &lt;image&gt; &lt;cmd&gt;\nExecStop=/usr/bin/docker stop my-container\nTimeoutStartSec=0\n\n[Install]\nWantedBy=multi-user.target\nEOF\n\n# Enable and start\nsudo systemctl daemon-reload\nsudo systemctl enable --now my-container.service\nsudo systemctl status my-container.service\nReplace &lt;image&gt; and &lt;cmd&gt; with your container image and command."
+  },
+  {
+    "objectID": "blog/2026/08/13/index.html#best-practices",
+    "href": "blog/2026/08/13/index.html#best-practices",
+    "title": "Docker Setup for NVIDIA GPU and CUDA: A Complete Guide",
+    "section": "Best Practices",
+    "text": "Best Practices\n\nUse explicit image tags: Never use latest; pin to a specific CUDA version (e.g., nvidia/cuda:13.2.0-runtime-ubuntu24.04).\nMatch CUDA versions: Ensure your container’s CUDA version ≤ your driver’s CUDA version.\nChoose the right image variant:\n\nruntime for running models (default)\ndevel for compiling CUDA code\nbase for minimal footprint\n\nSecurity considerations:\n\nDon’t run containers as root unless necessary\nUse --gpus all cautiously with untrusted code\nKeep images updated\n\nResource limits: Always consider cgroups and memory limits:\ndocker run --rm --gpus all --memory 8g --cpus 4 &lt;image&gt;"
+  },
+  {
+    "objectID": "blog/2026/08/13/index.html#summary",
+    "href": "blog/2026/08/13/index.html#summary",
+    "title": "Docker Setup for NVIDIA GPU and CUDA: A Complete Guide",
+    "section": "Summary",
+    "text": "Summary\nYou now have: - ✓ Docker installed and running - ✓ NVIDIA container toolkit configured - ✓ GPU passthrough working in containers - ✓ A repeatable setup script - ✓ Knowledge to troubleshoot common issues\nThe key takeaway: shell variable expansion in quoted strings is easy to get wrong. Always verify your APT sources files and use explicit values when possible.\nHappy containerizing! 🐳 🚀\n\nHave questions about Docker + GPU setup? Found a different issue? Let me know in the comments!"
+  },
+  {
+    "objectID": "blog/2023/09/30/index.html",
+    "href": "blog/2023/09/30/index.html",
+    "title": "North America Power Grid – Organization Structure, Regulated and Deregulated Electricity Markets, and RTOs and ISOs",
+    "section": "",
+    "text": "There are three synchronous grid interconnections in the U.S.A. if Alaska and Hawaii are not counted. The Western Interconnection (WI), the Eastern Interconnection (EI), and the Texas Interconnection (TI). The Quebec Interconnection is, of course, in Canada, covering territory where WI and EI do not cover. From the generation capacity point of view, the EI is the largest, 3rd largest globally, followed by the WI, 7th largest globally, and the TI, 13th largest globally as shown in Table 1. Interconnections are grouped from balancing authority areas, which are connected by metered high-voltage tie lines. There are over 60 Balancing Authorities in the U.S.A. and Canada. They are typically either utilities, power marketing administrations, or a group of utilities that have formed regional transmission organizations (RTOs) and independent system operators (ISOs).\n\n\n\n\nTable 1: Global Grids by Generation Capacity (https://en.wikipedia.org/wiki/Wide_area_synchronous_grid)\n\n\n\n\n\n\nName\nGeneration Capacity (GW)\nCovers\nRank\n\n\n\n\nNorthern Chinese State Grid\n1,700\nNorthern China\n#1\n\n\nContinental Europe\n859\n24 European countries\n#2\n\n\nEastern Interconnection\n610\nEastern US\n#3\n\n\nWestern Interconnection\n265\nWestern US\n#7\n\n\nTexas Interconnection\n140\nTexas\n#13\n\n\nQuebec Interconnection\n42\nQuebec\n#15"
+  },
+  {
+    "objectID": "blog/2023/09/30/index.html#the-north-america-electrical-grid-interconnections",
+    "href": "blog/2023/09/30/index.html#the-north-america-electrical-grid-interconnections",
+    "title": "North America Power Grid – Organization Structure, Regulated and Deregulated Electricity Markets, and RTOs and ISOs",
+    "section": "",
+    "text": "There are three synchronous grid interconnections in the U.S.A. if Alaska and Hawaii are not counted. The Western Interconnection (WI), the Eastern Interconnection (EI), and the Texas Interconnection (TI). The Quebec Interconnection is, of course, in Canada, covering territory where WI and EI do not cover. From the generation capacity point of view, the EI is the largest, 3rd largest globally, followed by the WI, 7th largest globally, and the TI, 13th largest globally as shown in Table 1. Interconnections are grouped from balancing authority areas, which are connected by metered high-voltage tie lines. There are over 60 Balancing Authorities in the U.S.A. and Canada. They are typically either utilities, power marketing administrations, or a group of utilities that have formed regional transmission organizations (RTOs) and independent system operators (ISOs).\n\n\n\n\nTable 1: Global Grids by Generation Capacity (https://en.wikipedia.org/wiki/Wide_area_synchronous_grid)\n\n\n\n\n\n\nName\nGeneration Capacity (GW)\nCovers\nRank\n\n\n\n\nNorthern Chinese State Grid\n1,700\nNorthern China\n#1\n\n\nContinental Europe\n859\n24 European countries\n#2\n\n\nEastern Interconnection\n610\nEastern US\n#3\n\n\nWestern Interconnection\n265\nWestern US\n#7\n\n\nTexas Interconnection\n140\nTexas\n#13\n\n\nQuebec Interconnection\n42\nQuebec\n#15"
+  },
+  {
+    "objectID": "blog/2023/09/30/index.html#organization-structure-of-the-us-electrical-grid",
+    "href": "blog/2023/09/30/index.html#organization-structure-of-the-us-electrical-grid",
+    "title": "North America Power Grid – Organization Structure, Regulated and Deregulated Electricity Markets, and RTOs and ISOs",
+    "section": "Organization Structure of the US Electrical Grid",
+    "text": "Organization Structure of the US Electrical Grid\nThere are currently six regional entities (RE) in the North American transmission system enforcing reliability standards. The Western Electricity Coordinating Council (WECC), the Midcontinent Independent System Operator (MISO), the Electric Reliability Council of Texas (ERCOT), the Northeast Power Coordinating Council (NPCC), the ReliabilityFirst Corporation (RF), and the SERC Reliability Corporation (SERC). The six REs are under the authority of the North American Electric Reliability Corporation (NERC), which is a non-profit international regulatory authority that assures the reliability of the bulk power system in North America. NERC is certified by the Federal Energy Regulatory Commission (FERC). In the U.S.A., The FERC is an independent agency within the Department of Energy (DOE) that regulates the interstate transmission of electricity, natural gas, and oil. FERC also reviews proposals to build liquefied natural gas (LNG) terminals and interstate natural gas pipelines and licensing hydropower projects. Figure 1 shows the organizational structure of the North American electrical grid.\n\n\n\n\n\n\ngraph TD;\n    FERC--&gt;NERC;\n    NERC--&gt;WECC;\n    NERC--&gt;MISO;\n    NERC--&gt;TexasRE;\n    NERC--&gt;NPCC;\n    NERC--&gt;RF;\n    NERC--&gt;SERC;\n\n\n\n\nFigure 1: U.S. Power Grid Organization Structure"
+  },
+  {
+    "objectID": "blog/2023/09/30/index.html#regulated-and-deregulated-electricity-markets",
+    "href": "blog/2023/09/30/index.html#regulated-and-deregulated-electricity-markets",
+    "title": "North America Power Grid – Organization Structure, Regulated and Deregulated Electricity Markets, and RTOs and ISOs",
+    "section": "Regulated and Deregulated Electricity Markets",
+    "text": "Regulated and Deregulated Electricity Markets\nIn the US, there are two types of electricity markets, regulated and deregulated. In a regulated electricity market in the US, state public utility commissions (PUCs) set the electricity rates and oversee utility rates and services. In a regulated electricity market, utilities own and operate all aspects of the electric system, including power generation, transmission and distribution systems, and customer meters. In deregulated markets, the price of electricity is determined by the market. Figure 2 shows the regulated and deregulated electricity markets in the US.\n\n\n\n\n\n\ngraph TD;\n    Regulated--&gt;|Government|Price;\n    Deregulated--&gt;|Market|Price;\n\n\n\n\nFigure 2: Regulated and Deregulated Electricity Markets in the US\n\n\n\n\n\nThere are 17 States and the District of Columbia that have deregulated electricity markets."
+  },
+  {
+    "objectID": "blog/2023/09/30/index.html#isos-and-rtos",
+    "href": "blog/2023/09/30/index.html#isos-and-rtos",
+    "title": "North America Power Grid – Organization Structure, Regulated and Deregulated Electricity Markets, and RTOs and ISOs",
+    "section": "ISOs and RTOs",
+    "text": "ISOs and RTOs\nISOs and RTOs are independent, non-profit organizations that ensure the reliability of the grid and operate wholesale electricity markets. ISOs and RTOs are regulated by the Federal Energy Regulatory Commission (FERC). ISOs were set according to FERC Order No. 888 and No. 889. Order No. 2000 was issued to encourage the formation of RTOs. ISOs and RTOs are similar in that they both operate wholesale electricity markets and ensure the reliability of the grid. The main difference between ISOs and RTOs is that RTOs are responsible for the operation of the transmission system, while ISOs are not. Figure 3 shows the ISOs and RTOs in the U.S.A. You can find more information about ISOs and RTOs on this page.\n\n\n\n\n\n\nFigure 3: RTOs and ISOs Map cited from FERC Website"
+  },
+  {
+    "objectID": "blog/2023/10/20/index.html",
+    "href": "blog/2023/10/20/index.html",
+    "title": "Grid Code, IBR Simulation Software, Modeling, Verification, and Validation",
+    "section": "",
+    "text": "Regarding power system modeling and simulation, the North American Electric Reliability Corporation (NERC) created the MOD (Modeling, Data, and Analysis) standard series to ensure the reliability and stability of the bulk power system (BPS) in North America. The MOD standards provide guidelines for developing and validating models of the power system. Accurate models are essential for understanding how the system will behave under various conditions and for identifying potential problems before they occur. A good introduction to MOD standards on Inverter-Based Resources (IBR) can be found on this page. MOD standards ask for models in PSS®E or PSLF, which are for positive sequence Phasor-based analysis. Currently, electromagnetic transient program (EMPT) modeling is not required in NERC MOD standards. However, NERC published this white paper in March 2023 points out that “conventional fundamental frequency, positive-sequence dynamic simulation tools used Transmission Planners and Planning Coordinators for many years are inadequate for effectively identifying reliability risks of inverter-based resources in some ways. Electromagnetic transient simulations are necessary to adequately identify and mitigate Bulk Power System reliability risks moving forward.”"
+  },
+  {
+    "objectID": "blog/2023/10/20/index.html#nerc-reliability-standards-on-modeling-and-simulations",
+    "href": "blog/2023/10/20/index.html#nerc-reliability-standards-on-modeling-and-simulations",
+    "title": "Grid Code, IBR Simulation Software, Modeling, Verification, and Validation",
+    "section": "",
+    "text": "Regarding power system modeling and simulation, the North American Electric Reliability Corporation (NERC) created the MOD (Modeling, Data, and Analysis) standard series to ensure the reliability and stability of the bulk power system (BPS) in North America. The MOD standards provide guidelines for developing and validating models of the power system. Accurate models are essential for understanding how the system will behave under various conditions and for identifying potential problems before they occur. A good introduction to MOD standards on Inverter-Based Resources (IBR) can be found on this page. MOD standards ask for models in PSS®E or PSLF, which are for positive sequence Phasor-based analysis. Currently, electromagnetic transient program (EMPT) modeling is not required in NERC MOD standards. However, NERC published this white paper in March 2023 points out that “conventional fundamental frequency, positive-sequence dynamic simulation tools used Transmission Planners and Planning Coordinators for many years are inadequate for effectively identifying reliability risks of inverter-based resources in some ways. Electromagnetic transient simulations are necessary to adequately identify and mitigate Bulk Power System reliability risks moving forward.”"
+  },
+  {
+    "objectID": "blog/2023/10/20/index.html#psse-vs.-pscad",
+    "href": "blog/2023/10/20/index.html#psse-vs.-pscad",
+    "title": "Grid Code, IBR Simulation Software, Modeling, Verification, and Validation",
+    "section": "PSS®E vs. PSCAD",
+    "text": "PSS®E vs. PSCAD\nPSS®E and PSCAD represent two kinds of power system simulation software. The former is for positive-sequence simulation operating in the Root Mean square (RMS) domain, and the latter is for Electromagnetic Transient (EMT) simulation. As shown in Table 1 there are popular commercial packages for the aforementioned two kinds of simulations.\n\n\n\n\nTable 1: Power System Simulation Softwares\n\n\n\n\n\n\nName\nPositive-sequence Dynamic Simulation\nElectromagnetic Transient Simulation\nOwner\n\n\n\n\nPSS®E\n✓\n❌\nSiemens\n\n\nPSLF\n✓\n❌\nGE\n\n\nPowerFactory\n✓\n✓\nDIgSILENT\n\n\nETAP\n❌\n✓\nSchneider\n\n\nPSCAD\n❌\n✓\nManitoba Hydro International Ltd.\n\n\n\n\n\n\n\n\nFigure 1 is from ABB Grid Code Compliance which shows the market leader in different regions around the world. There are also, a lot of open source simulation packages out there.\n\n\n\n\n\n\nFigure 1: Power system simulation software market"
+  },
+  {
+    "objectID": "blog/2023/10/20/index.html#inverter-emt-stuidies",
+    "href": "blog/2023/10/20/index.html#inverter-emt-stuidies",
+    "title": "Grid Code, IBR Simulation Software, Modeling, Verification, and Validation",
+    "section": "Inverter EMT Stuidies",
+    "text": "Inverter EMT Stuidies\nThe NERC white paper emphasizes that “the need for EMT studies to assess BPS reliability is expected to grow exponentially in the coming years based on planned projects in the interconnection queues. Industry will need to act quickly to develop the skills, processes, tools, infrastructure, and capabilities to perform these studies effectively and efficiently.”\nProjects in the queue are mainly solar and Battery Energy Storage Systems. (BESS) Here is a list of studies that need EMT simulation:\n\nInverter weak grid integration\nSub-synchronous control interaction\nControls interactions between inverters\nInverter ride-through performance evaluation\nInverter short-circuit current analysis\nPower quality studies\nBlack start studies\nIEEE 2800-2022 performance compliance"
+  },
+  {
+    "objectID": "blog/2023/10/20/index.html#emtppscad-modeling-guideline",
+    "href": "blog/2023/10/20/index.html#emtppscad-modeling-guideline",
+    "title": "Grid Code, IBR Simulation Software, Modeling, Verification, and Validation",
+    "section": "EMTP/PSCAD modeling guideline",
+    "text": "EMTP/PSCAD modeling guideline\nERCOT Dynamics Working Group Procedure Manual gives a detailed guide on what and how the inverter PSCAD model should be build, tested and validated.\nElectranix also publish PSCAD Requirements which are well accepted by NERC in the North America region."
+  },
+  {
+    "objectID": "research.html",
+    "href": "research.html",
+    "title": "Research",
+    "section": "",
+    "text": "My Featured Publications\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAC Stability Analysis and dq Frame Impedance Specifications in Power-Electronics-Based Distributed Power Systems\n\n\nThis paper shows that for a three-phase power-electronics-based distributed power system, impedance matrices of subsystems can be designed as diagonal dominant. Therefore, the ac system can then be treated as two decoupled dc systems. As a result, load system impedance specification criteria developed for dc systems can be readily applied to ensure stability in ac systems. \n\n\n\n\n\n2017-07-18\n\n\nBo Wen\n\n\n\n\n\n\n\n\n\n\n\n\nAnalysis of D-Q Small-Signal Impedance of Grid-Tied Inverters\n\n\nThis paper unveils an interesting and important feature of three-phase grid-tied inverters - namely, that its q-q channel impedance behaves as a negative incremental resistor. An example shows that under weak grid conditions, a change of the PLL bandwidth could lead the inverter system to unstable conditions as a result of this behavior. \n\n\n\n\n\n2015-01-30\n\n\nBo Wen\n\n\n\n\n\n\n\n\n\n\n\n\nImpedance-Based Analysis of Grid-Synchronization Stability for Three-Phase Paralleled Converters\n\n\nThis paper shows the synchronization instability between inverter-based resouces due to the impedance interaction (or “controller interaction” used by other publications) caused by phase-locked loop regulator designs. This paper is a TPEL prize paper.\n\n\n\n\n\n2015-04-03\n\n\nBo Wen\n\n\n\n\n\n\n\n\n\n\n\n\nSmall-Signal Stability Analysis of Three-Phase AC Systems in the Presence of Constant Power Loads Based on Measured d-q Frame Impedances\n\n\nThis paper investigates the small-signal stability of a balanced three-phase ac system using measured d-q frame impedances. The experimental results obtained validated the use of ac impedances as a valuable dynamic analysis tool for ac system integration, in perfect dualism with the dc case. \n\n\n\n\n\n2014-12-04\n\n\nBo Wen\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "blog/2023/11/02/index.html",
+    "href": "blog/2023/11/02/index.html",
+    "title": "NFP Plot, Frequency Scan Plot, and Impedance Bode Plot of an Inverter",
+    "section": "",
+    "text": "In their Dynamic Working Group Procedure Manual Section 3.1.6.3, ERCOT specifies the subsynchronous test: “Perform a frequency scan sweep to measure the subsynchronous impedance as seen looking into the inverter over the range 5 to 55 Hz in 1 Hz increments. This test is generally conducted by adding a small voltage perturbation of variable frequency superimposed on the fundamental (60 Hz) voltage, and measuring the complex impedance as seen looking into the inverter. The results should be provided both as a plot and as a table and should display Resistance and Reactance. plotted over 5 to 55 Hz. Values should be in per-unit on the inverter MVA base. This test should be conducted under the following conditions: Strong system (short circuit ratio = 10), unity power factor, Weak System Lagging (short circuit ratio = 1.5, 0.95 lagging power factor), and Weak System Leading (short circuit ratio = 1.5, 0.95 leading power factor).”\nAEMO, the Australian Energy Market Operator also adopts a similar approach. In their Voluntary Specification for Grid-forming Inverters, May 2023, it is expected that ‘the positive sequence impedance response of a grid-forming inverter should ideally have a phase angle between 90-degrees and +90-degrees (or equivalently have a positive real part, that is, resistance), across a wide range of sub-synchronous frequencies.’"
+  },
+  {
+    "objectID": "blog/2023/11/02/index.html#ercot-and-aemo-use-the-positive-sequence-frequency-scan",
+    "href": "blog/2023/11/02/index.html#ercot-and-aemo-use-the-positive-sequence-frequency-scan",
+    "title": "NFP Plot, Frequency Scan Plot, and Impedance Bode Plot of an Inverter",
+    "section": "",
+    "text": "In their Dynamic Working Group Procedure Manual Section 3.1.6.3, ERCOT specifies the subsynchronous test: “Perform a frequency scan sweep to measure the subsynchronous impedance as seen looking into the inverter over the range 5 to 55 Hz in 1 Hz increments. This test is generally conducted by adding a small voltage perturbation of variable frequency superimposed on the fundamental (60 Hz) voltage, and measuring the complex impedance as seen looking into the inverter. The results should be provided both as a plot and as a table and should display Resistance and Reactance. plotted over 5 to 55 Hz. Values should be in per-unit on the inverter MVA base. This test should be conducted under the following conditions: Strong system (short circuit ratio = 10), unity power factor, Weak System Lagging (short circuit ratio = 1.5, 0.95 lagging power factor), and Weak System Leading (short circuit ratio = 1.5, 0.95 leading power factor).”\nAEMO, the Australian Energy Market Operator also adopts a similar approach. In their Voluntary Specification for Grid-forming Inverters, May 2023, it is expected that ‘the positive sequence impedance response of a grid-forming inverter should ideally have a phase angle between 90-degrees and +90-degrees (or equivalently have a positive real part, that is, resistance), across a wide range of sub-synchronous frequencies.’"
+  },
+  {
+    "objectID": "blog/2023/11/02/index.html#gb-national-grids-nfp-plot",
+    "href": "blog/2023/11/02/index.html#gb-national-grids-nfp-plot",
+    "title": "NFP Plot, Frequency Scan Plot, and Impedance Bode Plot of an Inverter",
+    "section": "GB National Grid’s NFP Plot",
+    "text": "GB National Grid’s NFP Plot\nGreat Britain (GB) National Grid ESO has a minimum specification required for provision of GB grid forming capability GBGF Minimum Specification (GBGF Specification Package has more detailed information) which requires developers to submit a Network Frequency Perturbation (NFP) Plot combined with a Nichols Chart. This approach is reported in the paper titled “Instantaneous penetration level limits of non-synchronous devices in the British power system” in 2016.\nThe National Grid ESO also gives a GBGF Best Practice Guide, April 2023 in which a comprehensive list of analysis tools for compliance testing is introduced. Along with the NFP-based analysis, the impedance-based analysis and the eigenvalue analysis are also included for the small-signal stability analysis."
+  },
+  {
+    "objectID": "blog/2023/11/02/index.html#dq-impedance-based-analysis",
+    "href": "blog/2023/11/02/index.html#dq-impedance-based-analysis",
+    "title": "NFP Plot, Frequency Scan Plot, and Impedance Bode Plot of an Inverter",
+    "section": "DQ Impedance-Based Analysis",
+    "text": "DQ Impedance-Based Analysis\nIn the field of impedance-based AC power system small-signal analysis, Purdue University’s Dr. M. Belkhayat and Virginia Tech have been ahead of everyone else for so long. Impedance modeling, measurement instrument and software suite US9471731B2, Electrical power system stability optimization system) were developed. However, most of their research served aircraft and ship applications before 2012. More recent work has topics on grid-tied inverter and data center power system applications."
+  },
+  {
     "objectID": "blog/2026/08/08/index.html",
     "href": "blog/2026/08/08/index.html",
     "title": "Deployment notes: Quarto, CUDA, Apache, and GitHub Pages",
@@ -194,111 +390,6 @@
     "title": "Deployment notes: Quarto, CUDA, Apache, and GitHub Pages",
     "section": "Verification",
     "text": "Verification\nnvidia-smi\nnvcc --version\nsource ~/venv-gpu/bin/activate\npython -c \"import torch; print(torch.__version__, torch.cuda.is_available(), torch.version.cuda)\"\nquarto --version\nsudo apache2ctl configtest\ncurl -I http://localhost\nThis note is now the canonical deployment log for the site and GPU environment."
-  },
-  {
-    "objectID": "blog/2023/11/02/index.html",
-    "href": "blog/2023/11/02/index.html",
-    "title": "NFP Plot, Frequency Scan Plot, and Impedance Bode Plot of an Inverter",
-    "section": "",
-    "text": "In their Dynamic Working Group Procedure Manual Section 3.1.6.3, ERCOT specifies the subsynchronous test: “Perform a frequency scan sweep to measure the subsynchronous impedance as seen looking into the inverter over the range 5 to 55 Hz in 1 Hz increments. This test is generally conducted by adding a small voltage perturbation of variable frequency superimposed on the fundamental (60 Hz) voltage, and measuring the complex impedance as seen looking into the inverter. The results should be provided both as a plot and as a table and should display Resistance and Reactance. plotted over 5 to 55 Hz. Values should be in per-unit on the inverter MVA base. This test should be conducted under the following conditions: Strong system (short circuit ratio = 10), unity power factor, Weak System Lagging (short circuit ratio = 1.5, 0.95 lagging power factor), and Weak System Leading (short circuit ratio = 1.5, 0.95 leading power factor).”\nAEMO, the Australian Energy Market Operator also adopts a similar approach. In their Voluntary Specification for Grid-forming Inverters, May 2023, it is expected that ‘the positive sequence impedance response of a grid-forming inverter should ideally have a phase angle between 90-degrees and +90-degrees (or equivalently have a positive real part, that is, resistance), across a wide range of sub-synchronous frequencies.’"
-  },
-  {
-    "objectID": "blog/2023/11/02/index.html#ercot-and-aemo-use-the-positive-sequence-frequency-scan",
-    "href": "blog/2023/11/02/index.html#ercot-and-aemo-use-the-positive-sequence-frequency-scan",
-    "title": "NFP Plot, Frequency Scan Plot, and Impedance Bode Plot of an Inverter",
-    "section": "",
-    "text": "In their Dynamic Working Group Procedure Manual Section 3.1.6.3, ERCOT specifies the subsynchronous test: “Perform a frequency scan sweep to measure the subsynchronous impedance as seen looking into the inverter over the range 5 to 55 Hz in 1 Hz increments. This test is generally conducted by adding a small voltage perturbation of variable frequency superimposed on the fundamental (60 Hz) voltage, and measuring the complex impedance as seen looking into the inverter. The results should be provided both as a plot and as a table and should display Resistance and Reactance. plotted over 5 to 55 Hz. Values should be in per-unit on the inverter MVA base. This test should be conducted under the following conditions: Strong system (short circuit ratio = 10), unity power factor, Weak System Lagging (short circuit ratio = 1.5, 0.95 lagging power factor), and Weak System Leading (short circuit ratio = 1.5, 0.95 leading power factor).”\nAEMO, the Australian Energy Market Operator also adopts a similar approach. In their Voluntary Specification for Grid-forming Inverters, May 2023, it is expected that ‘the positive sequence impedance response of a grid-forming inverter should ideally have a phase angle between 90-degrees and +90-degrees (or equivalently have a positive real part, that is, resistance), across a wide range of sub-synchronous frequencies.’"
-  },
-  {
-    "objectID": "blog/2023/11/02/index.html#gb-national-grids-nfp-plot",
-    "href": "blog/2023/11/02/index.html#gb-national-grids-nfp-plot",
-    "title": "NFP Plot, Frequency Scan Plot, and Impedance Bode Plot of an Inverter",
-    "section": "GB National Grid’s NFP Plot",
-    "text": "GB National Grid’s NFP Plot\nGreat Britain (GB) National Grid ESO has a minimum specification required for provision of GB grid forming capability GBGF Minimum Specification (GBGF Specification Package has more detailed information) which requires developers to submit a Network Frequency Perturbation (NFP) Plot combined with a Nichols Chart. This approach is reported in the paper titled “Instantaneous penetration level limits of non-synchronous devices in the British power system” in 2016.\nThe National Grid ESO also gives a GBGF Best Practice Guide, April 2023 in which a comprehensive list of analysis tools for compliance testing is introduced. Along with the NFP-based analysis, the impedance-based analysis and the eigenvalue analysis are also included for the small-signal stability analysis."
-  },
-  {
-    "objectID": "blog/2023/11/02/index.html#dq-impedance-based-analysis",
-    "href": "blog/2023/11/02/index.html#dq-impedance-based-analysis",
-    "title": "NFP Plot, Frequency Scan Plot, and Impedance Bode Plot of an Inverter",
-    "section": "DQ Impedance-Based Analysis",
-    "text": "DQ Impedance-Based Analysis\nIn the field of impedance-based AC power system small-signal analysis, Purdue University’s Dr. M. Belkhayat and Virginia Tech have been ahead of everyone else for so long. Impedance modeling, measurement instrument and software suite US9471731B2, Electrical power system stability optimization system) were developed. However, most of their research served aircraft and ship applications before 2012. More recent work has topics on grid-tied inverter and data center power system applications."
-  },
-  {
-    "objectID": "research.html",
-    "href": "research.html",
-    "title": "Research",
-    "section": "",
-    "text": "My Featured Publications\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAC Stability Analysis and dq Frame Impedance Specifications in Power-Electronics-Based Distributed Power Systems\n\n\nThis paper shows that for a three-phase power-electronics-based distributed power system, impedance matrices of subsystems can be designed as diagonal dominant. Therefore, the ac system can then be treated as two decoupled dc systems. As a result, load system impedance specification criteria developed for dc systems can be readily applied to ensure stability in ac systems. \n\n\n\n\n\n2017-07-18\n\n\nBo Wen\n\n\n\n\n\n\n\n\n\n\n\n\nAnalysis of D-Q Small-Signal Impedance of Grid-Tied Inverters\n\n\nThis paper unveils an interesting and important feature of three-phase grid-tied inverters - namely, that its q-q channel impedance behaves as a negative incremental resistor. An example shows that under weak grid conditions, a change of the PLL bandwidth could lead the inverter system to unstable conditions as a result of this behavior. \n\n\n\n\n\n2015-01-30\n\n\nBo Wen\n\n\n\n\n\n\n\n\n\n\n\n\nImpedance-Based Analysis of Grid-Synchronization Stability for Three-Phase Paralleled Converters\n\n\nThis paper shows the synchronization instability between inverter-based resouces due to the impedance interaction (or “controller interaction” used by other publications) caused by phase-locked loop regulator designs. This paper is a TPEL prize paper.\n\n\n\n\n\n2015-04-03\n\n\nBo Wen\n\n\n\n\n\n\n\n\n\n\n\n\nSmall-Signal Stability Analysis of Three-Phase AC Systems in the Presence of Constant Power Loads Based on Measured d-q Frame Impedances\n\n\nThis paper investigates the small-signal stability of a balanced three-phase ac system using measured d-q frame impedances. The experimental results obtained validated the use of ac impedances as a valuable dynamic analysis tool for ac system integration, in perfect dualism with the dc case. \n\n\n\n\n\n2014-12-04\n\n\nBo Wen\n\n\n\n\n\nNo matching items"
-  },
-  {
-    "objectID": "blog/2023/10/20/index.html",
-    "href": "blog/2023/10/20/index.html",
-    "title": "Grid Code, IBR Simulation Software, Modeling, Verification, and Validation",
-    "section": "",
-    "text": "Regarding power system modeling and simulation, the North American Electric Reliability Corporation (NERC) created the MOD (Modeling, Data, and Analysis) standard series to ensure the reliability and stability of the bulk power system (BPS) in North America. The MOD standards provide guidelines for developing and validating models of the power system. Accurate models are essential for understanding how the system will behave under various conditions and for identifying potential problems before they occur. A good introduction to MOD standards on Inverter-Based Resources (IBR) can be found on this page. MOD standards ask for models in PSS®E or PSLF, which are for positive sequence Phasor-based analysis. Currently, electromagnetic transient program (EMPT) modeling is not required in NERC MOD standards. However, NERC published this white paper in March 2023 points out that “conventional fundamental frequency, positive-sequence dynamic simulation tools used Transmission Planners and Planning Coordinators for many years are inadequate for effectively identifying reliability risks of inverter-based resources in some ways. Electromagnetic transient simulations are necessary to adequately identify and mitigate Bulk Power System reliability risks moving forward.”"
-  },
-  {
-    "objectID": "blog/2023/10/20/index.html#nerc-reliability-standards-on-modeling-and-simulations",
-    "href": "blog/2023/10/20/index.html#nerc-reliability-standards-on-modeling-and-simulations",
-    "title": "Grid Code, IBR Simulation Software, Modeling, Verification, and Validation",
-    "section": "",
-    "text": "Regarding power system modeling and simulation, the North American Electric Reliability Corporation (NERC) created the MOD (Modeling, Data, and Analysis) standard series to ensure the reliability and stability of the bulk power system (BPS) in North America. The MOD standards provide guidelines for developing and validating models of the power system. Accurate models are essential for understanding how the system will behave under various conditions and for identifying potential problems before they occur. A good introduction to MOD standards on Inverter-Based Resources (IBR) can be found on this page. MOD standards ask for models in PSS®E or PSLF, which are for positive sequence Phasor-based analysis. Currently, electromagnetic transient program (EMPT) modeling is not required in NERC MOD standards. However, NERC published this white paper in March 2023 points out that “conventional fundamental frequency, positive-sequence dynamic simulation tools used Transmission Planners and Planning Coordinators for many years are inadequate for effectively identifying reliability risks of inverter-based resources in some ways. Electromagnetic transient simulations are necessary to adequately identify and mitigate Bulk Power System reliability risks moving forward.”"
-  },
-  {
-    "objectID": "blog/2023/10/20/index.html#psse-vs.-pscad",
-    "href": "blog/2023/10/20/index.html#psse-vs.-pscad",
-    "title": "Grid Code, IBR Simulation Software, Modeling, Verification, and Validation",
-    "section": "PSS®E vs. PSCAD",
-    "text": "PSS®E vs. PSCAD\nPSS®E and PSCAD represent two kinds of power system simulation software. The former is for positive-sequence simulation operating in the Root Mean square (RMS) domain, and the latter is for Electromagnetic Transient (EMT) simulation. As shown in Table 1 there are popular commercial packages for the aforementioned two kinds of simulations.\n\n\n\n\nTable 1: Power System Simulation Softwares\n\n\n\n\n\n\nName\nPositive-sequence Dynamic Simulation\nElectromagnetic Transient Simulation\nOwner\n\n\n\n\nPSS®E\n✓\n❌\nSiemens\n\n\nPSLF\n✓\n❌\nGE\n\n\nPowerFactory\n✓\n✓\nDIgSILENT\n\n\nETAP\n❌\n✓\nSchneider\n\n\nPSCAD\n❌\n✓\nManitoba Hydro International Ltd.\n\n\n\n\n\n\n\n\nFigure 1 is from ABB Grid Code Compliance which shows the market leader in different regions around the world. There are also, a lot of open source simulation packages out there.\n\n\n\n\n\n\nFigure 1: Power system simulation software market"
-  },
-  {
-    "objectID": "blog/2023/10/20/index.html#inverter-emt-stuidies",
-    "href": "blog/2023/10/20/index.html#inverter-emt-stuidies",
-    "title": "Grid Code, IBR Simulation Software, Modeling, Verification, and Validation",
-    "section": "Inverter EMT Stuidies",
-    "text": "Inverter EMT Stuidies\nThe NERC white paper emphasizes that “the need for EMT studies to assess BPS reliability is expected to grow exponentially in the coming years based on planned projects in the interconnection queues. Industry will need to act quickly to develop the skills, processes, tools, infrastructure, and capabilities to perform these studies effectively and efficiently.”\nProjects in the queue are mainly solar and Battery Energy Storage Systems. (BESS) Here is a list of studies that need EMT simulation:\n\nInverter weak grid integration\nSub-synchronous control interaction\nControls interactions between inverters\nInverter ride-through performance evaluation\nInverter short-circuit current analysis\nPower quality studies\nBlack start studies\nIEEE 2800-2022 performance compliance"
-  },
-  {
-    "objectID": "blog/2023/10/20/index.html#emtppscad-modeling-guideline",
-    "href": "blog/2023/10/20/index.html#emtppscad-modeling-guideline",
-    "title": "Grid Code, IBR Simulation Software, Modeling, Verification, and Validation",
-    "section": "EMTP/PSCAD modeling guideline",
-    "text": "EMTP/PSCAD modeling guideline\nERCOT Dynamics Working Group Procedure Manual gives a detailed guide on what and how the inverter PSCAD model should be build, tested and validated.\nElectranix also publish PSCAD Requirements which are well accepted by NERC in the North America region."
-  },
-  {
-    "objectID": "blog/2023/09/30/index.html",
-    "href": "blog/2023/09/30/index.html",
-    "title": "North America Power Grid – Organization Structure, Regulated and Deregulated Electricity Markets, and RTOs and ISOs",
-    "section": "",
-    "text": "There are three synchronous grid interconnections in the U.S.A. if Alaska and Hawaii are not counted. The Western Interconnection (WI), the Eastern Interconnection (EI), and the Texas Interconnection (TI). The Quebec Interconnection is, of course, in Canada, covering territory where WI and EI do not cover. From the generation capacity point of view, the EI is the largest, 3rd largest globally, followed by the WI, 7th largest globally, and the TI, 13th largest globally as shown in Table 1. Interconnections are grouped from balancing authority areas, which are connected by metered high-voltage tie lines. There are over 60 Balancing Authorities in the U.S.A. and Canada. They are typically either utilities, power marketing administrations, or a group of utilities that have formed regional transmission organizations (RTOs) and independent system operators (ISOs).\n\n\n\n\nTable 1: Global Grids by Generation Capacity (https://en.wikipedia.org/wiki/Wide_area_synchronous_grid)\n\n\n\n\n\n\nName\nGeneration Capacity (GW)\nCovers\nRank\n\n\n\n\nNorthern Chinese State Grid\n1,700\nNorthern China\n#1\n\n\nContinental Europe\n859\n24 European countries\n#2\n\n\nEastern Interconnection\n610\nEastern US\n#3\n\n\nWestern Interconnection\n265\nWestern US\n#7\n\n\nTexas Interconnection\n140\nTexas\n#13\n\n\nQuebec Interconnection\n42\nQuebec\n#15"
-  },
-  {
-    "objectID": "blog/2023/09/30/index.html#the-north-america-electrical-grid-interconnections",
-    "href": "blog/2023/09/30/index.html#the-north-america-electrical-grid-interconnections",
-    "title": "North America Power Grid – Organization Structure, Regulated and Deregulated Electricity Markets, and RTOs and ISOs",
-    "section": "",
-    "text": "There are three synchronous grid interconnections in the U.S.A. if Alaska and Hawaii are not counted. The Western Interconnection (WI), the Eastern Interconnection (EI), and the Texas Interconnection (TI). The Quebec Interconnection is, of course, in Canada, covering territory where WI and EI do not cover. From the generation capacity point of view, the EI is the largest, 3rd largest globally, followed by the WI, 7th largest globally, and the TI, 13th largest globally as shown in Table 1. Interconnections are grouped from balancing authority areas, which are connected by metered high-voltage tie lines. There are over 60 Balancing Authorities in the U.S.A. and Canada. They are typically either utilities, power marketing administrations, or a group of utilities that have formed regional transmission organizations (RTOs) and independent system operators (ISOs).\n\n\n\n\nTable 1: Global Grids by Generation Capacity (https://en.wikipedia.org/wiki/Wide_area_synchronous_grid)\n\n\n\n\n\n\nName\nGeneration Capacity (GW)\nCovers\nRank\n\n\n\n\nNorthern Chinese State Grid\n1,700\nNorthern China\n#1\n\n\nContinental Europe\n859\n24 European countries\n#2\n\n\nEastern Interconnection\n610\nEastern US\n#3\n\n\nWestern Interconnection\n265\nWestern US\n#7\n\n\nTexas Interconnection\n140\nTexas\n#13\n\n\nQuebec Interconnection\n42\nQuebec\n#15"
-  },
-  {
-    "objectID": "blog/2023/09/30/index.html#organization-structure-of-the-us-electrical-grid",
-    "href": "blog/2023/09/30/index.html#organization-structure-of-the-us-electrical-grid",
-    "title": "North America Power Grid – Organization Structure, Regulated and Deregulated Electricity Markets, and RTOs and ISOs",
-    "section": "Organization Structure of the US Electrical Grid",
-    "text": "Organization Structure of the US Electrical Grid\nThere are currently six regional entities (RE) in the North American transmission system enforcing reliability standards. The Western Electricity Coordinating Council (WECC), the Midcontinent Independent System Operator (MISO), the Electric Reliability Council of Texas (ERCOT), the Northeast Power Coordinating Council (NPCC), the ReliabilityFirst Corporation (RF), and the SERC Reliability Corporation (SERC). The six REs are under the authority of the North American Electric Reliability Corporation (NERC), which is a non-profit international regulatory authority that assures the reliability of the bulk power system in North America. NERC is certified by the Federal Energy Regulatory Commission (FERC). In the U.S.A., The FERC is an independent agency within the Department of Energy (DOE) that regulates the interstate transmission of electricity, natural gas, and oil. FERC also reviews proposals to build liquefied natural gas (LNG) terminals and interstate natural gas pipelines and licensing hydropower projects. Figure 1 shows the organizational structure of the North American electrical grid.\n\n\n\n\n\n\ngraph TD;\n    FERC--&gt;NERC;\n    NERC--&gt;WECC;\n    NERC--&gt;MISO;\n    NERC--&gt;TexasRE;\n    NERC--&gt;NPCC;\n    NERC--&gt;RF;\n    NERC--&gt;SERC;\n\n\n\n\nFigure 1: U.S. Power Grid Organization Structure"
-  },
-  {
-    "objectID": "blog/2023/09/30/index.html#regulated-and-deregulated-electricity-markets",
-    "href": "blog/2023/09/30/index.html#regulated-and-deregulated-electricity-markets",
-    "title": "North America Power Grid – Organization Structure, Regulated and Deregulated Electricity Markets, and RTOs and ISOs",
-    "section": "Regulated and Deregulated Electricity Markets",
-    "text": "Regulated and Deregulated Electricity Markets\nIn the US, there are two types of electricity markets, regulated and deregulated. In a regulated electricity market in the US, state public utility commissions (PUCs) set the electricity rates and oversee utility rates and services. In a regulated electricity market, utilities own and operate all aspects of the electric system, including power generation, transmission and distribution systems, and customer meters. In deregulated markets, the price of electricity is determined by the market. Figure 2 shows the regulated and deregulated electricity markets in the US.\n\n\n\n\n\n\ngraph TD;\n    Regulated--&gt;|Government|Price;\n    Deregulated--&gt;|Market|Price;\n\n\n\n\nFigure 2: Regulated and Deregulated Electricity Markets in the US\n\n\n\n\n\nThere are 17 States and the District of Columbia that have deregulated electricity markets."
-  },
-  {
-    "objectID": "blog/2023/09/30/index.html#isos-and-rtos",
-    "href": "blog/2023/09/30/index.html#isos-and-rtos",
-    "title": "North America Power Grid – Organization Structure, Regulated and Deregulated Electricity Markets, and RTOs and ISOs",
-    "section": "ISOs and RTOs",
-    "text": "ISOs and RTOs\nISOs and RTOs are independent, non-profit organizations that ensure the reliability of the grid and operate wholesale electricity markets. ISOs and RTOs are regulated by the Federal Energy Regulatory Commission (FERC). ISOs were set according to FERC Order No. 888 and No. 889. Order No. 2000 was issued to encourage the formation of RTOs. ISOs and RTOs are similar in that they both operate wholesale electricity markets and ensure the reliability of the grid. The main difference between ISOs and RTOs is that RTOs are responsible for the operation of the transmission system, while ISOs are not. Figure 3 shows the ISOs and RTOs in the U.S.A. You can find more information about ISOs and RTOs on this page.\n\n\n\n\n\n\nFigure 3: RTOs and ISOs Map cited from FERC Website"
   },
   {
     "objectID": "blog/2026/08/09/index.html",
