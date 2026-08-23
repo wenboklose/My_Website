@@ -5,7 +5,7 @@ author:
     url: https://scholar.google.co.uk/citations?user=cZKe8UMAAAAJ&hl=en
 date: 2026-08-09
 description: "A practical guide to using Git in Visual Studio Code and in the terminal, including everyday commands and their purpose."
-image: img/git-vscode.svg
+image: img/Git_concept.png
 twitter-card:
   image: "img/Git_concept.png"
 open-graph:
@@ -26,6 +26,8 @@ execute:
 ---
 
 Git is one of the most important tools for modern software development. It helps you keep track of changes, collaborate with others, and safely manage different versions of a project. In practice, developers often use Git in two ways: through the Visual Studio Code interface or directly in the terminal. Both approaches are useful, and understanding the connection between them makes daily work much easier.
+
+![Git concept](img/Git_concept.png){width=100%}
 
 ## 🧩 Core idea
 

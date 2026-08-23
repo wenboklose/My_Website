@@ -9,14 +9,26 @@ categories:
   - GPU
   - DevOps
   - Linux
-image: "docker-nvidia.svg"
+image: "img/Docker_Cuda.png"
+twitter-card:
+  image: "img/Docker_Cuda.png"
+open-graph:
+  image: "img/Docker_Cuda.png"
+format:
+  html:
+    code-fold: true
+    fig-height: 4
+    fig-width: 4
+    fig-align: center
+execute:
+  echo: true
 ---
 
 ## Introduction
 
 Running GPU-accelerated workloads in Docker containers is increasingly common for machine learning, scientific computing, and data processing. However, the setup requires careful coordination between Docker, the NVIDIA driver, CUDA toolkit, and the nvidia-container-toolkit. In this post, I'll walk through a complete setup from scratch, including the common pitfalls I encountered and how to avoid them.
 
-![Docker + NVIDIA GPU Architecture](docker-nvidia.svg){width=100%}
+![Docker + NVIDIA GPU Architecture](img/Docker_Cuda.png){width=100%}
 
 ## System Information
 

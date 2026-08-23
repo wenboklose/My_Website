@@ -5,11 +5,11 @@ author:
     url: https://scholar.google.co.uk/citations?user=cZKe8UMAAAAJ&hl=en
 date: 2026-08-08
 description: "Deployment notes for remote editing, Quarto rendering, CUDA compatibility, and Apache + GitHub Pages publishing."
-image: img/deployment-notes.svg
+image: img/Website_Dev.png
 twitter-card:
-  image: "img/deployment-notes.svg"
+  image: "img/Website_Dev.png"
 open-graph:
-  image: "img/deployment-notes.svg"
+  image: "img/Website_Dev.png"
 categories:
   - Deployment
   - CUDA
@@ -27,6 +27,8 @@ execute:
 ---
 
 This post records the final deployment workflow for the server and website, including: remote VS Code editing, Quarto rendering, CUDA compatibility, local Apache deployment, and GitHub Pages publishing.
+
+![Wedsite_Dev_Server](img/Website_Dev.png){width=100%}
 
 ## What I did
 
