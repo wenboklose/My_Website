@@ -31,9 +31,3 @@ format:
       dark: [Lumen, theme-dark.scss]
     css: styles.css
     toc: true
-    
-languages:
-  r:
-    path: C:/Program Files/R/R-4.2.3/bin/Rscript.exe
-  python:
-    path: C:/Users/wenbo/anaconda3/python.exe
