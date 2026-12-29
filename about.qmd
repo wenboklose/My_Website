@@ -2,11 +2,11 @@
 title: "About me"
 ---
 
-Welcome to my personal website! I am a power electronics engineer currently with Delta Electronics.
+Welcome to my personal website! I am a Principal Electrical Engineer at Microsoft.
 
 ## Bio
 
-Dr. Bo Wen received his B.S. degree from Xi’an Jiaotong University, China, M.S. and Ph.D. degrees from Virginia Tech, USA, in 2006, 2011, and 2014 in electrical engineering. He was a Research Associate with the University of Cambridge, Cambridge, and a Lecturer with the School of Electrical and Electronic Engineering, the University of Manchester, Manchester, U.K. Dr. Wen is currently a Research Assistant Professor at CPES. He received the 2017 Prize Paper Award in the IEEE Transactions on Power Electronics and the 2019 Outstanding Reviewer Award from the same journal. Dr. Wen’s current research interests include power conversion, power electronics systems modeling, integration.
+Dr. Bo Wen received his B.S. degree in Electrical Engineering from Xi'an Jiaotong University, China, in 2006, and his M.S. and Ph.D. degrees in Electrical Engineering from Virginia Tech, USA, in 2011 and 2014, respectively. He was a Research Associate at the University of Cambridge and a Lecturer in Power Electronic Systems at the University of Manchester. He later served as a Research Assistant Professor at CPES, Virginia Tech. In industry, he was a Senior Member of the R&D Staff at Delta Electronics from November 2022 to October 2024 and a Power Engineer at Meta from November 2024 to December 2025. Since January 2026, he has been a Principal Electrical Engineer at Microsoft. Dr. Wen received the 2017 Prize Paper Award in IEEE Transactions on Power Electronics and the 2019 Outstanding Reviewer Award from the same journal. His research interests include power conversion, power electronics systems modeling, and integration.
 
 ## Education
 
@@ -24,7 +24,11 @@ B.S. in Electrical Engineering | September 2002 - May 2006
 
 ## Experience
 
-**Delta Electronics** | Sr. Member of the R&D Staff | November 2022 - Present
+**Microsoft** | Principal Electrical Engineer | January 2026 - Present
+
+**Meta** | Power Engineer | November 2024 - December 2025
+
+**Delta Electronics** | Sr. Member of the R&D Staff | November 2022 - October 2024
 
 **Virginia Tech** | Research Assistant Professor | January 2018 - October 2022
 

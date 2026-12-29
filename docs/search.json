@@ -361,7 +361,7 @@
     "href": "blog/2026/08/08/index.html#server-commands-used",
     "title": "Deployment notes: Quarto, CUDA, Apache, and GitHub Pages",
     "section": "Server commands used",
-    "text": "Server commands used\nsudo apt update && sudo apt upgrade -y\nsudo apt install -y build-essential curl wget git ufw software-properties-common apache2\nsudo adduser dev\nsudo usermod -aG sudo dev\nssh-keygen -t ed25519\nssh-copy-id dev@SERVER_IP\nsudo sed -i 's/#PermitRootLogin yes/PermitRootLogin no/' /etc/ssh/sshd_config\nsudo sed -i 's/#PasswordAuthentication yes/PasswordAuthentication no/' /etc/ssh/sshd_config\nsudo systemctl restart sshd\nQuarto install:\nsudo dpkg -i ~/quarto-1.10.18-linux-amd64.deb\nquarto --version\nPython, venv, Jupyter, and PyTorch:\npython3.12 -m venv ~/venv-gpu\nsource ~/venv-gpu/bin/activate\npip install -U pip setuptools wheel\npip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124\npip install jupyter ipykernel nbformat nbclient tabulate\npython -m ipykernel install --user --name venv-gpu --display-name \"Python (venv-gpu)\"\nR support for Quarto:\nsudo apt update\nsudo apt install -y r-base r-base-dev\nsudo apt install -y r-cran-knitr\nsudo apt install -y r-cran-rmarkdown"
+    "text": "Server commands used\nsudo apt update && sudo apt upgrade -y\nsudo apt install -y build-essential curl wget git ufw software-properties-common apache2\nsudo adduser dev\nsudo usermod -aG sudo dev\nssh-keygen -t ed25519\nssh-copy-id dev@SERVER_IP\nsudo sed -i 's/#PermitRootLogin yes/PermitRootLogin no/' /etc/ssh/sshd_config\nsudo sed -i 's/#PasswordAuthentication yes/PasswordAuthentication no/' /etc/ssh/sshd_config\nsudo systemctl restart sshd\nQuarto install:\nsudo dpkg -i ~/quarto-1.10.18-linux-amd64.deb\nquarto --version\nPython, venv, Jupyter, and PyTorch:\npython3.12 -m venv ~/venv-gpu\nsource ~/venv-gpu/bin/activate\npip install -U pip setuptools wheel\npip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124\npython -m pip install -r ~/My_Website/requirements.txt\npython -m ipykernel install --user --name python3 --display-name \"Python 3.12 (Website)\"\nR support for Quarto:\nsudo apt update\nsudo apt install -y r-base r-base-dev\nsudo apt install -y r-cran-knitr\nsudo apt install -y r-cran-rmarkdown"
   },
   {
     "objectID": "blog/2026/08/08/index.html#deployment-to-apache-and-github-pages",
@@ -508,14 +508,14 @@
     "href": "about.html",
     "title": "About me",
     "section": "",
-    "text": "Welcome to my personal website! I am a power electronics engineer currently with Delta Electronics."
+    "text": "Welcome to my personal website! I am a Principal Electrical Engineer at Microsoft."
   },
   {
     "objectID": "about.html#bio",
     "href": "about.html#bio",
     "title": "About me",
     "section": "Bio",
-    "text": "Bio\nDr. Bo Wen received his B.S. degree from Xi’an Jiaotong University, China, M.S. and Ph.D. degrees from Virginia Tech, USA, in 2006, 2011, and 2014 in electrical engineering. He was a Research Associate with the University of Cambridge, Cambridge, and a Lecturer with the School of Electrical and Electronic Engineering, the University of Manchester, Manchester, U.K. Dr. Wen is currently a Research Assistant Professor at CPES. He received the 2017 Prize Paper Award in the IEEE Transactions on Power Electronics and the 2019 Outstanding Reviewer Award from the same journal. Dr. Wen’s current research interests include power conversion, power electronics systems modeling, integration."
+    "text": "Bio\nDr. Bo Wen received his B.S. degree in Electrical Engineering from Xi’an Jiaotong University, China, in 2006, and his M.S. and Ph.D. degrees in Electrical Engineering from Virginia Tech, USA, in 2011 and 2014, respectively. He was a Research Associate at the University of Cambridge and a Lecturer in Power Electronic Systems at the University of Manchester. He later served as a Research Assistant Professor at CPES, Virginia Tech. In industry, he was a Senior Member of the R&D Staff at Delta Electronics from November 2022 to October 2024 and a Power Engineer at Meta from November 2024 to December 2025. Since January 2026, he has been a Principal Electrical Engineer at Microsoft. Dr. Wen received the 2017 Prize Paper Award in IEEE Transactions on Power Electronics and the 2019 Outstanding Reviewer Award from the same journal. His research interests include power conversion, power electronics systems modeling, and integration."
   },
   {
     "objectID": "about.html#education",
@@ -529,7 +529,7 @@
     "href": "about.html#experience",
     "title": "About me",
     "section": "Experience",
-    "text": "Experience\nDelta Electronics | Sr. Member of the R&D Staff | November 2022 - Present\nVirginia Tech | Research Assistant Professor | January 2018 - October 2022\nThe University of Manchester | Lecturer in Power Electronic Systems | August 2016 - February 2018\nUniversity of Cambridge | Research Associate | February 2015 - July 2016"
+    "text": "Experience\nMicrosoft | Principal Electrical Engineer | January 2026 - Present\nMeta | Power Engineer | November 2024 - December 2025\nDelta Electronics | Sr. Member of the R&D Staff | November 2022 - October 2024\nVirginia Tech | Research Assistant Professor | January 2018 - October 2022\nThe University of Manchester | Lecturer in Power Electronic Systems | August 2016 - February 2018\nUniversity of Cambridge | Research Associate | February 2015 - July 2016"
   },
   {
     "objectID": "research_papers/TPEL_ZGTI.html",
